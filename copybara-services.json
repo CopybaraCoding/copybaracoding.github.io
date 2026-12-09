@@ -1,8 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "services": [
     {
       "id": "myanimalfarm",
+      "category": "app",
+      "featured": true,
+      "color": "#FFE45C",
       "name": {
         "ko": "우리집은 동물농장",
         "en": "My Animal Farm"
@@ -15,6 +18,7 @@
     },
     {
       "id": "reelyouin",
+      "category": "app",
       "name": {
         "ko": "널 낚는다",
         "en": "Reel You In"
@@ -26,6 +30,7 @@
     },
     {
       "id": "gloryatlas",
+      "category": "web",
       "name": {
         "ko": "Glory Atlas",
         "en": "Glory Atlas"
@@ -38,6 +43,7 @@
     },
     {
       "id": "snowbound",
+      "category": "dev",
       "name": {
         "ko": "설야열차",
         "en": "Snowbound Express"
