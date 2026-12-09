@@ -17,6 +17,19 @@
       "android": "https://play.google.com/store/apps/details?id=com.snackbasket.prototype"
     },
     {
+      "id": "zooracle",
+      "category": "app",
+      "name": {
+        "ko": "주라클",
+        "en": "Zooracle"
+      },
+      "about": {
+        "ko": "움직이는 동물 카드를 펼치고 이야기를 읽는 도감 앱",
+        "en": "Flip animated animal cards and read their stories."
+      },
+      "android": "https://play.google.com/store/apps/details?id=com.copybaracoding.zooracle"
+    },
+    {
       "id": "reelyouin",
       "category": "app",
       "name": {
