@@ -48,7 +48,7 @@
     <li>Your progress is saved on your device. Your device settings may allow some data to be backed up and restored.</li>
     <li>You can unlock the full game with a one-time purchase. The store processes payments and Unity IAP processes purchase events.</li>
   </ul>
-  <p class="date">This policy takes effect when it is first published. Section 5 was added in December 2026 with friend matches and the purchase check for creating rooms.</p>
+  <p class="date">This policy takes effect when it is first published. Last updated on 2026-12-10.</p>
 </div>
 
 <section>
@@ -99,7 +99,9 @@
     <tr><th scope="row">How to opt out</th><td>Do not use friend matches. Solo fishing works without the match server.</td></tr>
   </table></div>
   <p><strong>Purchase check for creating rooms.</strong> Creating a room requires the full game. When you create a room, the app sends your Google Play purchase token to the match server, and the server asks Google Play whether the full-game purchase is valid. The server does not store the token itself; it records only a value derived from the token (a hash), the check result and how many rooms were created that day. The result is reused for up to 72 hours (1 hour if the purchase could not be confirmed) so the same purchase is not checked every time, and newer records overwrite older ones. We never receive payment details such as card numbers. Joining a room with a code does not run this check.</p>
-  <p>If you block a player, the block list is stored only on your device. Tapping Report opens your mail app; only if you send the email do we receive the player's nickname, tag and part of their ID. We delete report emails within one year after handling them.</p>
+  <p>Your device keeps a list of players you block. When you create a room, the app sends the duel server up to 200 identifiers made from the IDs of players you most recently blocked. The server uses these to refuse entry to your room and deletes the list with the room. When you send a report in the app, the duel server uses the room code and your seat token to check who played. It records the time, the reason, the other player's nickname and identifiers made from each player's ID. If it cannot confirm the room or seat, it makes your report identifier from your seat token. We keep reports for up to 90 days and use them only to review reports and limit abuse.</p>
+  <p>If three different reporters with confirmed seats report a player within 30 days, opponents see “Angler” in place of that player's nickname starting with their next duel. A player ID that breaks the rules may lose access to duels. You can also send more details by email if you choose.</p>
+  <p><a href="./reelyouin-rules-en.html">Read the full friend duel rules</a></p>
 </section>
 
 <section>
