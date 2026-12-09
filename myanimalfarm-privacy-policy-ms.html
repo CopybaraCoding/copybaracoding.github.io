@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="My Animal Farm privacy policy. Operator: Copybara Coding." name="description"/>
+<meta content="#125e55" name="theme-color"/>
+<title>My Animal Farm · Dasar Privasi | Copybara Coding</title>
+<style>
+    :root {
+      color-scheme: light;
+      --ink: #18322e;
+      --muted: #52645f;
+      --green: #125e55;
+      --pale: #edf5f0;
+      --line: #dce6e1;
+      font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-size: 16px; line-height: 1.85;  }
+    a { color: var(--green); text-underline-offset: 4px; }
+    a:focus-visible { outline: 3px solid var(--green); outline-offset: 5px; }
+    .wrap { width: min(880px, calc(100% - 64px)); margin-inline: auto; }
+    .skip { position: absolute; top: -100px; left: 20px; padding: 8px 16px; background: #fff; z-index: 1; }
+    .skip:focus { top: 12px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-size: 21px; font-weight: 800; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: #fff; background: var(--green); font-size: 23px; line-height: 1; }
+    header > a:last-child { font-size: 14px; }
+    .draft { padding: 16px 20px; margin: 0 0 24px; border-left: 4px solid #b98a18; background: #fff8df; color: #614b17; font-size: 14px; }
+    .draft strong { display: block; font-size: 15px; }
+    .hero { padding: 34px 36px; background: var(--pale); border-radius: 8px 8px 40px 8px; }
+    .game-name { margin: 0 0 8px; font-weight: 700; color: var(--green); }
+    h1 { margin: 0 0 16px; font-size: clamp(28px, 4.5vw, 40px); line-height: 1.4; letter-spacing: -1.3px; }
+    p { margin: 0; }
+    .hero > p:last-child { color: var(--muted); max-width: 40em; }
+    section { padding-block: 30px; }
+    section + section { border-top: 1px solid var(--line); }
+    h2 { margin: 0 0 14px; font-size: 22px; letter-spacing: -.6px; line-height: 1.5; }
+    .action { display: inline-flex; justify-content: center; align-items: center; min-height: 52px; padding: 12px 24px; margin: 0 0 10px; border-radius: 8px; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; }
+    .action:hover { background: #0c4942; }
+    .email { display: inline-block; margin-top: 10px; font-weight: 700; overflow-wrap: anywhere; word-break: normal; }
+    .note { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    ol, ul { margin: 12px 0 0; padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    .scope { margin: 0; }
+    .scope > div { display: grid; grid-template-columns: 160px 1fr; gap: 20px; padding-block: 12px; }
+    .scope > div + div { border-top: 1px solid var(--line); }
+    dt { font-weight: 700; }
+    dd { margin: 0; color: var(--muted); }
+    .pending { color: var(--muted); border-left: 3px solid var(--line); padding-left: 16px; }
+    footer { border-top: 1px solid var(--line); padding-block: 22px 32px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 40px); }
+      header { flex-wrap: wrap; gap: 12px; padding-block: 20px; }
+      .brand { font-size: 19px; }
+      .hero { padding: 26px 24px; border-bottom-right-radius: 32px; }
+      h1 { letter-spacing: -1px; }
+      section { padding-block: 26px; }
+      h2 { font-size: 20px; }
+      .scope > div { grid-template-columns: 1fr; gap: 4px; }
+      .action { width: 100%; }
+    }
+  
+    .hero ul { margin-top: 12px; }
+    .quick-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0; }
+    .quick-links a { padding-block: 5px; font-weight: 700; }
+    .notice-date { margin: 0 0 16px; font-size: .88rem; color: var(--muted); }
+    .topic { border-top: 1px solid var(--line); }
+    .topic summary { cursor: pointer; padding: 13px 3px; color: var(--green); }
+    .topic summary h2 { display: inline; color: var(--ink); font-size: 1.08rem; margin: 0; }
+    .topic[open] summary { background: var(--pale); }
+    .topic summary:focus-visible, .table-scroll:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    .detail-body { padding: 6px 2px 20px; }
+    .detail-body > * + *, main section p + p, main section p + a { margin-top: .75rem; }
+    main h3 { font-size: 1rem; line-height: 1.55; margin: 1rem 0 .3rem; }
+    .table-scroll { max-width: 100%; overflow-x: auto; margin: .6rem 0 1rem; }
+    .table-scroll table { width: 100%; border-collapse: collapse; line-height: 1.65; }
+    .table-scroll th, .table-scroll td { border: 1px solid var(--line); padding: .5rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    .table-scroll th { background: var(--pale); }
+    .related { padding-block: 20px; border-top: 1px solid var(--line); }
+    .related h2 { margin-bottom: .35rem; font-size: 1.1rem; }
+    main, main a { overflow-wrap: anywhere; }
+    @media (max-width: 640px) {
+      .table-scroll th, .table-scroll td { padding: .45rem; }
+      .topic summary { padding-block: 14px; }
+      main .related { padding-block: 14px; }
+    }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Langkau ke kandungan</a>
+<header class="wrap">
+<a aria-label="Laman utama copybaracoding" class="brand" href="https://copybaracoding.github.io/"><span aria-hidden="true" class="brand-mark">c</span>copybaracoding</a>
+<a href="./myanimalfarm-privacy-policy.html" hreflang="ko" lang="ko" style="font-size:14px">한국어</a>
+<a href="./myanimalfarm-privacy-policy-en.html" hreflang="en" lang="en" style="font-size:14px">English</a>
+<a href="./myanimalfarm-delete-account.html">Mohon pemadaman rekod dalam talian</a>
+</header>
+<main class="wrap" id="main">
+<div class="hero">
+  <p class="game-name">Copybara Coding | My Animal Farm</p>
+  <h1>Dasar Privasi</h1>
+  <ul>
+    <li><strong>Tarikh lahir anda</strong> digunakan pada peranti anda untuk menentukan kumpulan umur anda. Ia tidak disimpan atau dihantar.</li>
+    <li><strong>Kanak-kanak</strong> (di bawah 13 tahun di Amerika Syarikat, di bawah 14 tahun di Kanada dan Korea, di bawah 18 tahun di Australia, New Zealand, Singapura, Malaysia dan Filipina) bermain pada peranti sahaja: tiada iklan, tiada kedudukan dalam talian. Ibu bapa atau penjaga boleh membeli pas setempat sekali bayar.</li>
+    <li><strong>Kedudukan dalam talian</strong> hanya memaparkan nama panggilan, skor dan kedudukan anda.</li>
+  </ul>
+</div>
+<p class="quick-links"><a href="myanimalfarm-delete-account.html">Padam akaun dan rekod dalam talian anda</a> <a href="mailto:copybaracoding@gmail.com">Soalan tentang privasi</a></p>
+<p class="notice-date">Tarikh kuat kuasa: 10 Disember 2026</p>
+<p class="notice-date">Jika terdapat percanggahan antara versi Bahasa Melayu dan versi Bahasa Inggeris, versi Bahasa Inggeris hendaklah terpakai.</p>
+
+<details class="topic"><summary><h2 id="data-heading">1. Data yang kami kumpulkan dan sebabnya</h2></summary>
+<div class="detail-body">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Data dan tujuan">
+<table><thead><tr><th scope="col">Data</th><th scope="col">Bila</th><th scope="col">Sebab</th></tr></thead><tbody>
+<tr><td>Rekod pada peranti (10 Terbaik, tetapan, syiling setempat)</td><td>Sentiasa, pada peranti anda</td><td>Bermain permainan ini pada peranti ini</td></tr>
+<tr><td>Negara dan kumpulan umur (bukan tarikh lahir anda)</td><td>Semasa permulaan pertama</td><td>Memilih permainan setempat atau dalam talian</td></tr>
+<tr><td>ID pemain permainan dan cincangan keselamatan</td><td>Ciri dalam talian, orang dewasa sahaja</td><td>Menjalankan akaun dalam talian, syiling dan skor anda</td></tr>
+<tr><td>Nama panggilan, skor, kedudukan, persetujuan terhadap peraturan kedudukan dan laporan</td><td>Apabila anda mendaftar untuk kedudukan dalam talian</td><td>Memaparkan kedudukan dan menangani laporan</td></tr>
+<tr><td>Pengecam peranti dan pengiklanan, lokasi anggaran daripada IP, interaksi iklan</td><td>Iklan, orang dewasa sahaja (AS 13+, Kanada/Korea 14+, Australia/New Zealand/Singapura/Malaysia/Filipina 18+), dikumpulkan oleh Google AdMob</td><td>Memaparkan iklan dan iklan ganjaran</td></tr>
+<tr><td>Rekod pembelian App Store atau Google Play (produk, status pembelian, token pembelian)</td><td>Apabila anda membeli atau memulihkan pas setempat sekali bayar</td><td>Menyemak pembelian pada peranti anda dan mengaktifkan pas. Tidak dihantar ke pelayan kami</td></tr>
+<tr><td>E-mel yang anda hantar kepada kami</td><td>Permintaan sokongan dan pemadaman</td><td>Menjawab anda</td></tr>
+</tbody></table>
+</div>
+<p>Kami tidak meminta nama sebenar, nombor telefon, dokumen pengenalan diri atau butiran pembayaran anda.</p>
+</div></details>
+
+<details class="topic"><summary><h2 id="providers-heading">2. Penyedia perkhidmatan dan pemprosesan antarabangsa</h2></summary>
+<div class="detail-body">
+<ul>
+<li><b>Cloudflare, Inc.</b> mengendalikan pelayan permainan dan pangkalan data kami (akaun dalam talian, nama panggilan, kumpulan umur, skor, syiling, semakan ganjaran). Data mungkin diproses di luar negara anda melalui rangkaian Cloudflare.</li>
+<li><b>Google AdMob</b> (Google Asia Pacific Pte. Ltd. dan entiti Google yang berkenaan) menyiarkan iklan. Bagi iklan ganjaran, permainan menghantar ID pemain permainan anda kepada Google, dan pelayan kami menerima pengesahan sebelah pelayan daripada Google untuk memberikan ganjaran. AdMob juga mengumpulkan data peranti di bawah dasar Google sendiri.</li>
+<li><b>Google Play dan Apple App Store</b> memproses pembayaran di bawah dasar privasi masing-masing. Kami tidak pernah menerima butiran kad. Aplikasi hanya menyemak rekod pembelian kedai pada peranti anda.</li>
+<li><b>Gmail</b>: e-mel sokongan. <b>GitHub Pages</b>: pengehosan laman ini.</li>
+</ul>
+<p>Dasar penyedia: <a href="https://policies.google.com/privacy">Google</a> · <a href="https://developers.google.com/admob/unity/privacy/play-data-disclosure">Pendedahan data AdMob</a> · <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
+</div></details>
+
+<details class="topic"><summary><h2 id="retention-heading">3. Tempoh kami menyimpan data</h2></summary>
+<div class="detail-body"><ul>
+<li>Data pada peranti: sehingga anda mengeluarkannya daripada peranti anda.</li>
+<li>Akaun dalam talian, nama panggilan, kumpulan umur, skor dan syiling: selagi anda menggunakan ciri dalam talian; dipadam apabila anda memadam akaun anda.</li>
+<li>Rekod minimum yang menghalang pembuatan semula akaun selepas pemadaman: sehingga 30 hari selepas pemadaman.</li>
+<li>Laporan kedudukan: sehingga ditangani atau 30 hari selepas diterima.</li>
+<li>E-mel sokongan: sehingga 30 hari selepas permintaan anda diselesaikan.</li>
+<li>Titik pemulihan pangkalan data yang disimpan oleh Cloudflare: sehingga 7 hari.</li>
+<li>Rekod pembelian dan pertikaian yang dikehendaki oleh undang-undang Korea: selama tempoh yang ditetapkan oleh undang-undang.</li>
+</ul></div></details>
+
+<details class="topic"><summary><h2 id="children-heading">4. Kanak-kanak</h2></summary>
+<div class="detail-body"><ul>
+<li><b>Amerika Syarikat (COPPA):</b> pemain di bawah 13 tahun hanya mendapat permainan setempat: tiada iklan, tiada kedudukan dalam talian, dan permainan tidak menghantar sebarang permintaan ke pelayan kami. Ibu bapa atau penjaga boleh membeli pas setempat sekali bayar: aplikasi terlebih dahulu mengemukakan soalan untuk orang dewasa, kemudian kawalan ibu bapa kedai itu sendiri (Google Family Link, Apple Ask to Buy) dikenakan. Rekod pembelian kekal pada peranti.</li>
+<li><b>Kanada, termasuk Quebec:</b> pemain di bawah 14 tahun mendapat permainan setempat sahaja yang sama, dan ibu bapa atau penjaga boleh membeli pas dengan cara yang sama.</li>
+<li><b>Australia, New Zealand, Singapura, Malaysia dan Filipina:</b> pemain di bawah 18 tahun mendapat permainan setempat sahaja yang sama: tiada iklan, tiada kedudukan dalam talian, dan permainan tidak menghantar sebarang permintaan ke pelayan kami. Ibu bapa atau penjaga boleh membeli pas setempat sekali bayar dengan cara yang sama seperti di Amerika Syarikat.</li>
+<li><b>Korea:</b> pemain di bawah 14 tahun mendapat permainan setempat tanpa iklan atau kedudukan. Pas setempat sekali bayar hanya boleh dibeli selepas penjaga memberikan kelulusan melalui e-mel.</li>
+<li>Umur adalah pengisytiharan sendiri dan tidak disahkan. Jika anda percaya data seorang kanak-kanak telah dikumpulkan dalam talian, sila hubungi kami dan kami akan memadamkannya.</li>
+</ul></div></details>
+
+<details class="topic"><summary><h2 id="rights-heading">5. Hak anda dan pemadaman data anda</h2></summary>
+<div class="detail-body">
+<p>Anda boleh memohon untuk mengakses, membetulkan atau memadam data anda, atau menarik balik persetujuan, dengan menghantar e-mel ke <a href="mailto:copybaracoding@gmail.com">copybaracoding@gmail.com</a>. Kami berusaha membalas dalam tempoh tiga hari bekerja Korea.</p>
+<p>Dalam aplikasi: <b>Tetapan → Privasi → Padam Akaun dan Rekod Dalam Talian</b>. Tanpa aplikasi, lihat <a href="myanimalfarm-delete-account.html">halaman pemadaman</a>. Jangan hantar kata laluan atau dokumen pengenalan diri. Memadam data permainan tidak akan memulangkan wang atau memadam sejarah pembelian Google Play atau App Store anda.</p>
+</div></details>
+
+<details class="topic"><summary><h2 id="security-heading">6. Keselamatan</h2></summary>
+<div class="detail-body"><p>Kami menggunakan HTTPS untuk permintaan dalam talian dan storan Android Keystore atau iOS Data Protection untuk kelayakan dalam talian pada peranti. Pelayan menyemak hak akses dan tandatangan ganjaran iklan.</p></div></details>
+
+<details class="topic"><summary><h2 id="contact-heading">7. Hubungi kami</h2></summary>
+<div class="detail-body"><ul>
+<li>Pengendali: Copybara Coding (카피바라 코딩)</li>
+<li>Pegawai privasi: YoungHun Jeong (wakil)</li>
+<li>E-mel: copybaracoding@gmail.com</li>
+</ul></div></details>
+</main>
+<footer class="wrap">Pengendali: Copybara Coding · copybaracoding<br/><a href="./myanimalfarm-delete-account.html">Mohon pemadaman rekod dalam talian</a> · copybaracoding@gmail.com</footer>
+</body>
+</html>
