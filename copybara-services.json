@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "services": [
+    {
+      "id": "myanimalfarm",
+      "name": {
+        "ko": "우리집은 동물농장",
+        "en": "My Animal Farm"
+      },
+      "about": {
+        "ko": "동물마다 다른 먹이를 기억해서 받아 주는 게임",
+        "en": "Remember what each animal eats and catch the right food."
+      },
+      "android": "https://play.google.com/store/apps/details?id=com.snackbasket.prototype"
+    },
+    {
+      "id": "reelyouin",
+      "name": {
+        "ko": "널 낚는다",
+        "en": "Reel You In"
+      },
+      "about": {
+        "ko": "폰을 낚싯대처럼 기울여 물고기와 힘겨루기",
+        "en": "Tilt your phone like a rod and land your fish."
+      }
+    },
+    {
+      "id": "gloryatlas",
+      "name": {
+        "ko": "Glory Atlas",
+        "en": "Glory Atlas"
+      },
+      "about": {
+        "ko": "인물이 해낸 일의 장소를 지구본에서 찾는 웹게임",
+        "en": "A web game: find on the globe where people did great things."
+      },
+      "web": "https://glory-atlas.com/"
+    },
+    {
+      "id": "snowbound",
+      "name": {
+        "ko": "설야열차",
+        "en": "Snowbound Express"
+      },
+      "about": {
+        "ko": "눈 덮인 길을 달리는 열차 이야기",
+        "en": "A train journey through the snow."
+      }
+    }
+  ]
+}
