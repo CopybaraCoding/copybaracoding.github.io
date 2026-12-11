@@ -1,0 +1,36 @@
+// App detail page: app.html?id=<service id>. Data comes from copybara-services.json (GA-managed, read only).
+// Optional fields GA may add per service: long{ko,en,ja}, screens[image paths], video "<YouTube id>" or {ko,en,ja}.
+const words={ko:{back:'목록으로',soon:'준비 중',web:'웹에서 하기',phone:'폰으로 열기',video:'소개 영상',about:'게임 소개',screens:'스크린샷',other:'다른 앱도 만나 보세요',privacy:'개인정보처리방침',contact:'문의',error:'앱 정보를 불러오지 못했어요.',dev:'곧 나와요'},
+en:{back:'Back to apps',soon:'Coming soon',web:'Play on the web',phone:'Open on your phone',video:'Meet the game',about:'About',screens:'Screenshots',other:'Explore more apps',privacy:'Privacy policy',contact:'Contact',error:'Could not load the app.',dev:'Coming soon'},
+ja:{back:'一覧へ戻る',soon:'準備中',web:'ウェブで遊ぶ',phone:'スマホで開く',video:'紹介動画',about:'ゲーム紹介',screens:'スクリーンショット',other:'ほかのアプリを見る',privacy:'プライバシーポリシー',contact:'お問い合わせ',error:'アプリ情報を読み込めませんでした。',dev:'近日公開'}};
+const icons={myanimalfarm:'myanimalfarm.webp',zooracle:'zooracle.png',reelyouin:'reelyouin.webp',gloryatlas:'gloryatlas.svg',snowbound:'snowbound.svg'};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang;try{lang=localStorage.getItem('copybara-language')}catch(e){}
+if(!words[lang])lang=/^ko/i.test(navigator.language)?'ko':/^ja/i.test(navigator.language)?'ja':'en';
+const ua=navigator.userAgent,android=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),mobile=android||ios;
+const id=new URLSearchParams(location.search).get('id');let data;
+const pick=v=>v&&typeof v==='object'&&!Array.isArray(v)?(v[lang]||v.en||v.ko||''):v||'';
+const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8L15 12 4 2.6zm12.3 10.5L6 22l12.5-7.1-2.2-1.8zm3.4-3L6 2l10.3 8.9 3.4-2c1-.5 1.7.6 1.7 1.1s-.7 1.6-1.7 2.1l-2.1 1.2-1.3-1.3 3.4-1.9z"/></svg>';
+const appleIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 12.7c0-2 1.6-3 1.7-3.1-.9-1.3-2.4-1.5-2.9-1.5-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .7 1 1.5 2.1 2.6 2.1 1 0 1.5-.6 2.8-.6s1.7.6 2.8.6c1.1 0 1.8-1 2.5-2 .8-1.2 1.2-2.3 1.2-2.4-.1 0-2.1-.8-2.1-3.3zM14.5 6.7c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2-.5 2.7-1.3z"/></svg>';
+const webIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>';
+// same tab on phones so the OS hands store links to the Play/App Store app
+const tgt=mobile?'':' target="_blank" rel="noopener"';
+function store(label,url,icon,preferred){let c='store'+(preferred?' preferred':'')+(!url?' disabled':'');let inner=`${icon}<span><strong>${label}</strong>${url?'':`<small>${words[lang].soon}</small>`}</span>`;return url?`<a class="${c}" href="${esc(url)}"${tgt}>${inner}</a>`:`<span class="${c}" aria-disabled="true">${inner}</span>`}
+function buttons(s,w){if(s.web&&!s.android&&!s.ios)return store(w.web,s.web,webIcon,true);if(!s.android&&!s.ios&&!s.web)return store(w.dev,'',webIcon,false);return store('Google Play',s.android,playIcon,android)+store('App Store',s.ios,appleIcon,ios)}
+function render(){const w=words[lang],s=data.services.find(x=>x.id===id),app=document.querySelector('#app');document.documentElement.lang=lang;
+  if(!s){app.textContent=w.error;return}
+  document.title=s.name[lang]+' | Copybara Coding';
+  const icon=`<img class="app-icon" src="img/services/${icons[s.id]||''}" alt="">`,
+    qr=mobile?'':`<div class="qr"><div class="qr-placeholder" aria-hidden="true"><span></span><span></span><span></span></div><small>${w.phone}</small></div>`,
+    download=`<section class="download"><div class="identity">${icon}<div><h1>${esc(s.name[lang])}</h1><p>${esc(s.about[lang])}</p></div></div><div class="download-actions"><div class="stores">${buttons(s,w)}</div>${qr}</div></section>`,
+    vid=pick(s.video),
+    video=vid?`<section class="video-section"><h2>${w.video}</h2><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(vid)}" title="${esc(s.name[lang])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div></section>`:'',
+    long=pick(s.long),shots=Array.isArray(s.screens)?s.screens:[],
+    description=`<section class="description"><h2>${w.about}</h2><p class="lead">${esc(s.about[lang])}</p>${long?`<p>${esc(long)}</p>`:''}${shots.length?`<h3>${w.screens}</h3><div class="screens" tabindex="0" aria-label="${w.screens}">${shots.map(p=>`<img src="${esc(p)}" alt="" loading="lazy">`).join('')}</div>`:''}</section>`,
+    other=`<section class="other"><h2>${w.other}</h2><div class="other-list">${data.services.filter(x=>x.id!==s.id).map(x=>`<a href="app.html?id=${esc(x.id)}" title="${esc(x.name[lang])}" aria-label="${esc(x.name[lang])}"><img src="img/services/${icons[x.id]||''}" alt=""></a>`).join('')}</div></section>`,
+    pol=['myanimalfarm','zooracle','reelyouin'].includes(s.id)?`<a href="${s.id}-privacy-policy${lang==='ko'?'':'-en'}.html">${w.privacy}</a>`:'',
+    // phone-only bar that follows the scroll, with the store button for this device
+    bar=mobile&&(s.android||s.ios||s.web)?`<div class="sticky-bar">${icon}<strong>${esc(s.name[lang])}</strong>${s.web&&!s.android&&!s.ios?store(w.web,s.web,webIcon,true):ios?store('App Store',s.ios,appleIcon,true):store('Google Play',s.android,playIcon,true)}</div>`:'';
+  app.innerHTML=`<header class="top wrap"><a class="back" href="./">← ${w.back}</a><nav class="langs" aria-label="Language">${['ko','en','ja'].map(l=>`<button data-lang="${l}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join('')}</nav></header><main class="detail wide"><div class="color-hero" style="--app-color:${esc(s.color||'#e3ddd2')}"><div class="inner">${download}</div></div><div class="content-cards">${video}${description}</div><div class="lower">${other}<footer><a href="./#support">${w.contact}</a>${pol}<span>© Copybara Coding</span></footer></div></main>${bar}`;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('copybara-language',lang)}catch(e){}render()})}
+fetch('copybara-services.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{data=d;render()}).catch(()=>{document.querySelector('#app').textContent=words[lang].error});
