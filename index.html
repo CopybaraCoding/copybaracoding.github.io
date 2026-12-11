@@ -4,155 +4,64 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="a_PIzRciUJmH72tMn5LdiMuv1Q7IvgjLffFsjRsfhFU" />
-  <meta name="description" content="카피바라 코딩의 모바일·PC 게임 개발, 코딩 YouTube 콘텐츠와 문의 안내입니다.">
-  <meta name="theme-color" content="#125e55">
-  <title>copybaracoding | 게임 개발과 코딩 콘텐츠</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23125e55'/%3E%3Cpath d='M22 10H14a6 6 0 000 12h8' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="description" content="카피바라 코딩의 게임과 서비스를 만나보세요.">
+  <meta name="theme-color" content="#f8f2df">
+  <meta property="og:title" content="카피바라 코딩 | 게임과 서비스">
+  <meta property="og:description" content="카피바라 코딩의 게임과 서비스를 만나보세요.">
+  <meta property="og:type" content="website">
+  <title>카피바라 코딩 | 게임과 서비스</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <style>
-    :root {
-      color-scheme: light;
-      --paper: #ffffff;
-      --ink: #18322e;
-      --muted: #52645f;
-      --green: #125e55;
-      --pale: #edf5f0;
-      --yellow: #f5cd65;
-      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-      font-synthesis: none;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-size: 16px; line-height: 1.8; word-break: keep-all; }
-    a { color: inherit; text-underline-offset: 5px; }
-    a:focus-visible { outline: 3px solid var(--green); outline-offset: 6px; }
-    .wrap { width: min(1080px, calc(100% - 64px)); margin-inline: auto; }
-    .skip { position: absolute; top: -100px; left: 20px; padding: 8px 16px; background: white; z-index: 3; }
-    .skip:focus { top: 12px; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 26px; }
-    .brand { display: inline-flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 800; letter-spacing: -.6px; font-size: 21px; }
-    .brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--green); color: white; display: grid; place-items: center; font-size: 23px; line-height: 1; }
-    nav { display: flex; gap: 26px; font-size: 15px; }
-    nav a { text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    .hero { position: relative; overflow: hidden; background: var(--pale); border-radius: 8px 8px 64px 8px; padding: 70px 64px; }
-    .hero-content { position: relative; z-index: 1; max-width: 630px; }
-    h1 { margin: 0 0 26px; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.42; letter-spacing: -2px; font-weight: 800; }
-    .intro { margin: 0; max-width: 440px; color: var(--muted); font-size: 17px; }
-    .hero-decoration { position: absolute; right: -30px; bottom: -48px; width: 260px; height: 260px; border: 48px solid var(--yellow); border-radius: 50%; transform: rotate(-18deg); }
-    .hero-decoration::after { content: ""; position: absolute; width: 72px; height: 72px; background: var(--green); border: 14px solid var(--pale); border-radius: 24px; left: -78px; top: -56px; }
-    section { scroll-margin-top: 24px; }
-    .section-row { display: grid; grid-template-columns: 190px 1fr; gap: 44px; padding-block: 46px; }
-    .section-row + .section-row { border-top: 1px solid #dce6e1; }
-    h2 { font-size: 23px; letter-spacing: -.8px; line-height: 1.5; margin: 0; }
-    h3 { font-size: 21px; letter-spacing: -.5px; line-height: 1.5; margin: 0 0 12px; }
-    p { margin: 0; }
-    .project-title { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
-    .project-title h3 { margin: 0; }
-    .game-entry + .game-entry { margin-top: 32px; padding-top: 32px; border-top: 1px solid #dce6e1; }
-    .game-link { display: inline-block; margin-top: 16px; padding: 8px 16px; border-radius: 8px; background: var(--green); color: white; font-weight: 700; text-decoration: none; }
-    .game-link:hover { text-decoration: underline; }
-    .game-preview { margin: 20px 0 0; }
-    .game-preview img { display: block; width: 100%; height: auto; border: 1px solid #dce6e1; border-radius: 8px; }
-    .game-details { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 14px; color: var(--muted); }
-    .game-details div { display: flex; flex-wrap: wrap; gap: 6px; }
-    .game-details dt { font-weight: 700; }
-    .game-details dd { margin: 0; }
-    .status { font-size: 14px; font-weight: 700; color: var(--green); background: var(--pale); padding: 3px 12px; border-radius: 20px; white-space: nowrap; }
-    .body-copy { max-width: 630px; color: var(--muted); }
-    .note { margin-top: 12px; color: var(--muted); font-size: 14px; }
-    .email { display: inline-block; margin-top: 14px; font-size: clamp(17px, 2.4vw, 23px); font-weight: 700; color: var(--green); overflow-wrap: anywhere; word-break: normal; }
-    footer { border-top: 1px solid #dce6e1; padding-block: 24px 32px; color: var(--muted); font-size: 14px; }
-    @media (max-width: 640px) {
-      .wrap { width: calc(100% - 40px); }
-      header { flex-wrap: wrap; gap: 14px; padding-block: 20px; }
-      .brand { font-size: 19px; }
-      nav { gap: 20px; }
-      .hero { padding: 38px 24px 72px; border-bottom-right-radius: 48px; }
-      h1 { letter-spacing: -1.4px; }
-      .intro { font-size: 16px; max-width: 310px; }
-      .hero-decoration { width: 155px; height: 155px; border-width: 28px; right: -38px; bottom: -67px; }
-      .hero-decoration::after { width: 45px; height: 45px; border-width: 9px; border-radius: 16px; left: -48px; top: -38px; }
-      .section-row { grid-template-columns: 1fr; gap: 18px; padding-block: 32px; }
-      h2 { font-size: 21px; }
-      h3 { font-size: 19px; }
-    }
+    :root{font-family:"Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","Yu Gothic","Noto Sans KR","Noto Sans JP",sans-serif;color:#402d24;background:#f8f2df;font-synthesis:none}*{box-sizing:border-box}body{margin:0;line-height:1.5}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #a4482e;outline-offset:3px}.wrap{width:min(560px,88%);margin:auto}.top{display:flex;justify-content:flex-end;padding:18px 0 8px}.langs{display:flex;gap:3px;background:#eee4cf;border:2px solid #594237;border-radius:30px;padding:3px}.langs button{border:0;background:transparent;border-radius:22px;font-size:12px;font-weight:800;padding:6px 9px}.langs button[aria-pressed=true]{background:#fffdf5;box-shadow:0 1px 2px #b9a58c}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,39px);line-height:1.2;letter-spacing:-.04em}h2{font-size:21px;letter-spacing:-.03em}h3{font-size:19px;line-height:1.3;letter-spacing:-.03em}.muted{color:#6c594c;font-size:14px}.identity{display:flex;align-items:center;gap:18px;margin:8px 0 22px}.avatar{width:92px;height:92px;object-fit:cover;border-radius:50%;border:3px solid #4b3429;background:#f5dc9b}.identity p{margin-top:8px}.section-title{margin:36px 0 14px}.socials{display:flex;gap:8px;justify-content:space-between}.social{display:grid;place-items:center;width:44px;height:44px;flex:0 1 44px;aspect-ratio:1;text-decoration:none;background:#fffaf0;border:1.5px solid #8a715e;border-radius:50%;color:#51392d}.social{min-width:0;height:auto}.social svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.card{background:#fffdf5;border:2px solid #50382c;border-radius:20px;padding:20px;box-shadow:0 4px 0 #dfd1b9;min-width:0}.card-inner{display:flex;gap:15px;align-items:flex-start}.icon{width:54px;height:54px;flex:none;border:2px solid #50382c;border-radius:16px;display:grid;place-items:center;background:#f2e5c9;font-weight:900;font-size:21px;color:#674734}.card-copy{min-width:0;flex:1}.card-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.stamp{font-size:11px;font-weight:900;color:#9a3b28;border:2px solid #9a3b28;border-radius:8px;padding:2px 7px;transform:rotate(-5deg);white-space:nowrap}.card p{font-size:14px;color:#6d594c;margin-top:8px;line-height:1.5}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.action{display:inline-block;text-decoration:none;background:#f9d658;border:2px solid #50382c;border-radius:11px;padding:8px 13px;font-size:13px;font-weight:800;white-space:nowrap}.soon{font-size:13px;font-weight:700;color:#6c594c}.cards{display:grid;gap:14px}.footer{border-top:1px solid #d9cbb2;margin-top:44px;padding:22px 0 34px;display:flex;flex-wrap:wrap;gap:10px 18px;font-size:12px;color:#665144}.footer a{text-decoration:underline;text-underline-offset:3px}.policies{display:flex;flex-wrap:wrap;gap:4px 12px}.error{margin:24px 0;color:#402d24}.error a{display:block;margin-top:8px}.loading{margin:24px 0}.footer[hidden],main[hidden],.identity[hidden]{display:none}@media(max-width:700px){.top{padding-top:14px}.identity .avatar{width:72px;height:72px}.identity{gap:14px}.identity p{font-size:13px}.section-title{margin-top:30px}.footer{margin-top:36px}}@media(max-width:360px){.socials{gap:4px}.social{width:auto}}
   </style>
 </head>
-<body>
-  <a class="skip" href="#main">본문으로 이동</a>
-  <header class="wrap">
-    <a class="brand" href="#main" aria-label="copybaracoding 홈">
-      <span class="brand-mark" aria-hidden="true">c</span>copybaracoding
-    </a>
-    <nav aria-label="주요 메뉴">
-      <a href="#game">개발 중인 게임</a>
-      <a href="#support">문의</a>
-    </nav>
+<body><div class="wrap">
+  <header>
+    <div class="top"><nav class="langs" aria-label="Language"><button type="button" data-lang="ko">KO</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ja">JA</button></nav></div>
+    <div class="identity" hidden><img class="avatar" src="img/profile.png" alt=""><div><h1>Copybara Coding</h1><p class="muted" id="intro"></p></div></div>
   </header>
-  <main id="main" class="wrap">
-    <div class="hero">
-      <div class="hero-content">
-        <h1>게임을 만들고,<br>코딩 경험을 나눕니다.</h1>
-        <p class="intro">카피바라 코딩은 모바일·PC 게임 개발과 코딩 콘텐츠를 준비하는 1인 사업자입니다. copybaracoding이라는 이름으로 활동합니다.</p>
-      </div>
-      <div class="hero-decoration" aria-hidden="true"></div>
-    </div>
-    <section id="game" class="section-row" aria-labelledby="game-heading">
-      <h2 id="game-heading">개발 중인 게임</h2>
-      <div>
-        <article class="game-entry" aria-labelledby="glory-atlas-title">
-          <div class="project-title">
-            <h3 id="glory-atlas-title">Glory Atlas</h3>
-            <span class="status">웹 공개</span>
-          </div>
-          <p class="body-copy">인물과 사건에 관한 단서를 읽고 지도에서 그 장소를 찾아보는 무료 웹게임입니다. 하루 두 문제를 풀고 정답 장소에 얽힌 이야기를 읽을 수 있습니다.</p>
-          <a class="game-link" href="https://glory-atlas.com/">Glory Atlas 플레이하기</a>
-          <figure class="game-preview">
-            <img src="images/glory-atlas-home.png" width="1360" height="880" alt="프리다 칼로가 표지에 나온 Glory Atlas 첫 화면" loading="lazy" decoding="async">
-            <figcaption class="note">표지 사진 <a href="https://commons.wikimedia.org/wiki/File:Frida_Kahlo%2C_by_Guillermo_Kahlo.jpg">Guillermo Kahlo, Wikimedia Commons</a></figcaption>
-          </figure>
-        </article>
-        <article class="game-entry" aria-labelledby="feeding-title">
-          <div class="project-title">
-            <h3 id="feeding-title">동물 먹이 주기 게임</h3>
-            <span class="status">개발 중</span>
-          </div>
-          <p class="body-copy">동물이 좋아하는 먹이를 기억하고, 떨어지는 먹이를 받아 보세요. 여러 동물을 만나며 순발력과 기억력을 함께 사용하는 모바일 게임을 준비하고 있습니다.</p>
-          <dl class="game-details">
-            <div><dt>출시 예정</dt><dd>Google Play · App Store(iOS)</dd></div>
-            <div><dt>개발 엔진</dt><dd>Unity</dd></div>
-          </dl>
-          <p class="note">정식 게임 이름과 출시 일정은 추후 안내합니다.</p>
-        </article>
-        <article class="game-entry" aria-labelledby="rescue-title">
-          <div class="project-title">
-            <h3 id="rescue-title">카피바라 구조대</h3>
-            <span class="status">개발 중</span>
-          </div>
-          <p class="body-copy">카피바라가 여러 지역에서 길을 잃은 동물들을 만나, 먹이로 친해지고 쉼터까지 함께 돌아오는 편안한 싱글 플레이 구조 모험 게임입니다.</p>
-          <dl class="game-details">
-            <div><dt>출시 예정</dt><dd>PC · Steam</dd></div>
-            <div><dt>개발 엔진</dt><dd>Unreal Engine 5</dd></div>
-          </dl>
-          <p class="note">영문 이름: Capybara Rescue Team. 출시 일정은 추후 안내합니다.</p>
-        </article>
-      </div>
-    </section>
-    <section class="section-row" aria-labelledby="coding-heading">
-      <h2 id="coding-heading">코딩 콘텐츠</h2>
-      <div>
-        <p class="body-copy">게임을 만드는 과정과 코딩 학습 경험을 YouTube 콘텐츠로 나눌 예정입니다. 처음 배우는 사람도 따라갈 수 있도록 실제 개발 과정을 쉽게 전하겠습니다.</p>
-      </div>
-    </section>
-    <section id="support" class="section-row" aria-labelledby="support-heading">
-      <h2 id="support-heading">문의</h2>
-      <div>
-        <p class="body-copy">게임과 코딩 콘텐츠 관련 질문, 이용 중 불편한 점은 이메일로 보내 주세요.</p>
-        <a class="email" href="mailto:copybaracoding@gmail.com">copybaracoding@gmail.com</a>
-      </div>
-    </section>
+  <p class="loading" id="loading" role="status"></p>
+  <main hidden>
+    <div class="socials" id="socials"></div>
+    <section id="game"><div class="section-title"><h2 id="services-title"></h2></div><div class="cards" id="cards"></div></section>
   </main>
-  <footer class="wrap">상호: 카피바라 코딩<br>© 2026 copybaracoding</footer>
+  <div class="error" id="error" role="alert" hidden><span></span><a href="mailto:copybaracoding@gmail.com">copybaracoding@gmail.com</a></div>
+  <footer class="footer" id="support" hidden><a href="mailto:copybaracoding@gmail.com">copybaracoding@gmail.com</a><div class="policies" id="policies"></div><span>© Copybara Coding</span></footer>
+</div>
+<script>
+const words={
+  ko:{title:'카피바라 코딩 | 게임과 서비스',intro:'게임을 만들고, 즐거움을 나눕니다.',services:'게임과 서비스',featured:'추천',soon:'곧 나와요',web:'웹에서 하기',privacy:'개인정보처리방침',loading:'불러오는 중…',error:'서비스 목록을 불러오지 못했어요.',names:['우리집은 동물농장','주라클','널 낚는다']},
+  en:{title:'Copybara Coding | Games & Services',intro:'Making games and sharing a little joy.',services:'Games & services',featured:'Pick',soon:'Coming soon',web:'Play on web',privacy:'Privacy policy',loading:'Loading…',error:'Could not load the service list.',names:['My Animal Farm','Zooracle','Reel You In']},
+  ja:{title:'Copybara Coding | ゲームとサービス',intro:'ゲームを作って、楽しさを届けます。',services:'ゲームとサービス',featured:'おすすめ',soon:'近日公開',web:'Webで遊ぶ',privacy:'プライバシーポリシー',loading:'読み込み中…',error:'サービス一覧を読み込めませんでした。',names:['My Animal Farm','ズーラクル','Reel You In']}
+};
+const socials=[
+  ['YouTube','https://www.youtube.com/@copybaracoding','<rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>'],
+  ['X','https://x.com/copybaracoding','<path d="M5 4l14 16M19 4 5 20"/>'],
+  ['Instagram','https://www.instagram.com/copybaracoding/','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none"/>'],
+  ['TikTok','https://www.tiktok.com/@copybaracoding','<path d="M14 3v12a4 4 0 1 1-4-4M14 3c1 3 3 4 6 4"/>'],
+  ['Threads','https://www.threads.com/@copybaracoding','<path d="M18 8c-1-4-4-5-6-5-5 0-8 4-8 9s3 9 8 9c4 0 7-2 7-5 0-3-3-4-6-4-3 0-5 1-5 3s2 3 4 3c3 0 4-2 4-5 0-3-1-5-4-5-2 0-3 1-4 2"/>'],
+  ['Reddit','https://www.reddit.com/user/copybaracoding/','<ellipse cx="12" cy="14" rx="8" ry="6"/><path d="m12 8 1-4 4 1M9 16c2 1 4 1 6 0"/><circle cx="9" cy="13" r=".7" fill="currentColor"/><circle cx="15" cy="13" r=".7" fill="currentColor"/><circle cx="19" cy="10" r="1.5"/><circle cx="5" cy="10" r="1.5"/>'],
+  ['GitHub','https://github.com/CopybaraCoding','<path d="M8 20c-5 1-5-2-6-2m12 3v-3c0-1 .3-2 1-2 3-.3 5-2 5-6 0-1-.4-3-1.4-4 .2-1 .1-2-.3-3-1.5 0-3 1-3.5 1.4a12 12 0 0 0-5.6 0C8.7 4 7.2 3 5.7 3c-.4 1-.5 2-.3 3C4.4 7 4 9 4 10c0 4 2 5.7 5 6 .7.5 1 1 1 2v3"/>']
+];
+let lang;try{lang=localStorage.getItem('copybara-language')}catch(e){}lang=['ko','en','ja'].includes(lang)?lang:((navigator.language||'en').toLowerCase().startsWith('ko')?'ko':(navigator.language||'en').toLowerCase().startsWith('ja')?'ja':'en');
+let data=null,failed=false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function card(s){const links=[['android','Google Play'],['ios','App Store'],['web',words[lang].web]].filter(([key])=>s[key]);const mark=s.id===data.featuredOrder?.[0]?`<span class="stamp">${words[lang].featured}</span>`:'';return `<article class="card"><div class="card-inner"><div class="icon" aria-hidden="true">${esc(s.name.en.charAt(0))}</div><div class="card-copy"><div class="card-title"><h3>${esc(s.name[lang])}</h3>${mark}</div><p>${esc(s.about[lang])}</p><div class="actions">${links.length?links.map(([key,label])=>`<a class="action" href="${esc(s[key])}" target="_blank" rel="noopener">${esc(label)}</a>`).join(''):`<span class="soon">${words[lang].soon}</span>`}</div></div></div></article>`}
+function render(){
+  const w=words[lang];document.documentElement.lang=lang;document.title=w.title;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  document.querySelector('#loading').textContent=w.loading;
+  document.querySelector('#error span').textContent=w.error;
+  document.querySelector('#loading').hidden=!!data||failed;document.querySelector('#error').hidden=!failed;
+  document.querySelector('.identity').hidden=!data;document.querySelector('main').hidden=!data;document.querySelector('#support').hidden=!data;
+  if(!data)return;
+  document.querySelector('#intro').textContent=w.intro;document.querySelector('#services-title').textContent=w.services;
+  document.querySelector('#socials').innerHTML=socials.map(([name,url,svg])=>`<a class="social" href="${url}" target="_blank" rel="noopener" aria-label="${name}" title="${name}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></a>`).join('');
+  document.querySelector('#cards').innerHTML=data.services.map(card).join('');
+  document.querySelector('#policies').innerHTML=['myanimalfarm','zooracle','reelyouin'].map((id,i)=>`<a href="${id}-privacy-policy${lang==='ko'?'':'-en'}.html">${w.names[i]} · ${w.privacy}</a>`).join('');
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('copybara-language',lang)}catch(e){}render()}));
+render();fetch("copybara-services.json").then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{data=d;render()}).catch(()=>{data=null;failed=true;render()});
+</script>
 </body>
 </html>
