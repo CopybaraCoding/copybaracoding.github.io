@@ -19,7 +19,8 @@
         "en": "Remember what each animal eats and catch the right food.",
         "ja": "動物ごとに違うエサを覚えてキャッチしよう"
       },
-      "android": "https://play.google.com/store/apps/details?id=com.snackbasket.prototype"
+      "android": "https://play.google.com/store/apps/details?id=com.snackbasket.prototype",
+      "ios": "https://apps.apple.com/app/id6839736367"
     },
     {
       "id": "zooracle",
@@ -34,7 +35,8 @@
         "en": "Flip animated animal cards and read their stories.",
         "ja": "動く動物カードで物語を読む図鑑"
       },
-      "android": "https://play.google.com/store/apps/details?id=com.copybaracoding.zooracle"
+      "android": "https://play.google.com/store/apps/details?id=com.copybaracoding.zooracle",
+      "ios": "https://apps.apple.com/app/id6840993876"
     },
     {
       "id": "reelyouin",
@@ -51,7 +53,8 @@
         "en": "Tilt your phone like a rod and land your fish.",
         "ja": "スマホを傾けて魚を釣ろう"
       },
-      "android": "https://play.google.com/store/apps/details?id=com.copybaracoding.reelyouin"
+      "android": "https://play.google.com/store/apps/details?id=com.copybaracoding.reelyouin",
+      "ios": "https://apps.apple.com/app/id6845603318"
     },
     {
       "id": "gloryatlas",
