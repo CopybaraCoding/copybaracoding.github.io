@@ -1,9 +1,13 @@
 // App detail page: app.html?id=<service id>. Data comes from copybara-services.json (GA-managed, read only).
-// Optional fields GA may add per service: long{ko,en,ja}, screens[image paths], video "<YouTube id>" or {ko,en,ja}.
+// Optional per-service fields (GA rule 4, version 2): icon "img/icons/<id>-512.png", detail{long{ko,en,ja}, shots[image paths], video "https://youtu.be/..." or {ko,en,ja}}.
+// Old top-level long/screens/video are still read as a fallback.
 const words={ko:{back:'목록으로',soon:'준비 중',web:'웹에서 하기',phone:'폰으로 열기',video:'소개 영상',about:'게임 소개',screens:'스크린샷',other:'다른 앱도 만나 보세요',privacy:'개인정보처리방침',contact:'문의',error:'앱 정보를 불러오지 못했어요.',dev:'곧 나와요'},
 en:{back:'Back to apps',soon:'Coming soon',web:'Play on the web',phone:'Open on your phone',video:'Meet the game',about:'About',screens:'Screenshots',other:'Explore more apps',privacy:'Privacy policy',contact:'Contact',error:'Could not load the app.',dev:'Coming soon'},
 ja:{back:'一覧へ戻る',soon:'準備中',web:'ウェブで遊ぶ',phone:'スマホで開く',video:'紹介動画',about:'ゲーム紹介',screens:'スクリーンショット',other:'ほかのアプリを見る',privacy:'プライバシーポリシー',contact:'お問い合わせ',error:'アプリ情報を読み込めませんでした。',dev:'近日公開'}};
 const icons={myanimalfarm:'myanimalfarm.webp',zooracle:'zooracle.png',reelyouin:'reelyouin.webp',gloryatlas:'gloryatlas.svg',snowbound:'snowbound.svg'};
+const iconOf=s=>s.icon||(icons[s.id]?'img/services/'+icons[s.id]:'');
+// video may be a YouTube URL (watch, youtu.be, shorts, embed) or a bare id
+const ytId=v=>{v=String(v||'');const m=v.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(v)?v:''};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang;try{lang=localStorage.getItem('copybara-language')}catch(e){}
 if(!words[lang])lang=/^ko/i.test(navigator.language)?'ko':/^ja/i.test(navigator.language)?'ja':'en';
@@ -20,14 +24,14 @@ function buttons(s,w){if(s.web&&!s.android&&!s.ios)return store(w.web,s.web,webI
 function render(){const w=words[lang],s=data.services.find(x=>x.id===id),app=document.querySelector('#app');document.documentElement.lang=lang;
   if(!s){app.textContent=w.error;return}
   document.title=s.name[lang]+' | Copybara Coding';
-  const icon=`<img class="app-icon" src="img/services/${icons[s.id]||''}" alt="">`,
+  const icon=`<img class="app-icon" src="${esc(iconOf(s))}" alt="">`,d=s.detail||{},
     qr=mobile?'':`<div class="qr"><div class="qr-placeholder" aria-hidden="true"><span></span><span></span><span></span></div><small>${w.phone}</small></div>`,
     download=`<section class="download"><div class="identity">${icon}<div><h1>${esc(s.name[lang])}</h1><p>${esc(s.about[lang])}</p></div></div><div class="download-actions"><div class="stores">${buttons(s,w)}</div>${qr}</div></section>`,
-    vid=pick(s.video),
+    vid=ytId(pick(d.video||s.video)),
     video=vid?`<section class="video-section"><h2>${w.video}</h2><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(vid)}" title="${esc(s.name[lang])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div></section>`:'',
-    long=pick(s.long),shots=Array.isArray(s.screens)?s.screens:[],
+    long=pick(d.long||s.long),shots=Array.isArray(d.shots)?d.shots:Array.isArray(s.screens)?s.screens:[],
     description=`<section class="description"><h2>${w.about}</h2><p class="lead">${esc(s.about[lang])}</p>${long?`<p>${esc(long)}</p>`:''}${shots.length?`<h3>${w.screens}</h3><div class="screens" tabindex="0" aria-label="${w.screens}">${shots.map(p=>`<img src="${esc(p)}" alt="" loading="lazy">`).join('')}</div>`:''}</section>`,
-    other=`<section class="other"><h2>${w.other}</h2><div class="other-list">${data.services.filter(x=>x.id!==s.id).map(x=>`<a href="app.html?id=${esc(x.id)}" title="${esc(x.name[lang])}" aria-label="${esc(x.name[lang])}"><img src="img/services/${icons[x.id]||''}" alt=""></a>`).join('')}</div></section>`,
+    other=`<section class="other"><h2>${w.other}</h2><div class="other-list">${data.services.filter(x=>x.id!==s.id).map(x=>`<a href="app.html?id=${esc(x.id)}" title="${esc(x.name[lang])}" aria-label="${esc(x.name[lang])}"><img src="${esc(iconOf(x))}" alt=""></a>`).join('')}</div></section>`,
     pol=['myanimalfarm','zooracle','reelyouin'].includes(s.id)?`<a href="${s.id}-privacy-policy${lang==='ko'?'':'-en'}.html">${w.privacy}</a>`:'',
     // phone-only bar that follows the scroll, with the store button for this device
     bar=mobile&&(s.android||s.ios||s.web)?`<div class="sticky-bar">${icon}<strong>${esc(s.name[lang])}</strong>${s.web&&!s.android&&!s.ios?store(w.web,s.web,webIcon,true):ios?store('App Store',s.ios,appleIcon,true):store('Google Play',s.android,playIcon,true)}</div>`:'';

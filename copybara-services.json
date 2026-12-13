@@ -20,7 +20,20 @@
         "ja": "動物ごとに違うエサを覚えてキャッチしよう"
       },
       "android": "https://play.google.com/store/apps/details?id=com.snackbasket.prototype",
-      "ios": "https://apps.apple.com/app/id6839736367"
+      "ios": "https://apps.apple.com/app/id6839736367",
+      "icon": "img/icons/myanimalfarm-512.png",
+      "detail": {
+        "long": {
+          "ko": "동물마다 좋아하는 먹이가 달라요. 라운드가 시작되기 전에 받을 먹이와 피할 물건을 외우고, 목록이 숨겨지면 손가락을 좌우로 움직여 알맞은 먹이만 받아 주세요. 8종의 동물과 8라운드, 콤보와 동물마다 다른 특별 능력으로 최고 기록에 도전해요.",
+          "en": "Every animal likes different food. Before each round, memorize what to catch and what to avoid. When the list hides, slide your finger left and right to catch the right food and dodge the rest. Take on 8 animals across 8 rounds and chase your best score with combos and special abilities.",
+          "ja": "動物ごとに好きなエサはちがいます。ラウンドが始まる前に、キャッチするエサとよけるものを覚えましょう。リストが隠れたら、指を左右に動かして正しいエサだけをキャッチ。8種類の動物と8ラウンド、コンボと動物ごとの特別な能力でハイスコアをめざそう。"
+        },
+        "shots": [
+          "img/shots/myanimalfarm-1.png",
+          "img/shots/myanimalfarm-2.png",
+          "img/shots/myanimalfarm-3.png"
+        ]
+      }
     },
     {
       "id": "zooracle",
@@ -36,7 +49,23 @@
         "ja": "動く動物カードで物語を読む図鑑"
       },
       "android": "https://play.google.com/store/apps/details?id=com.copybaracoding.zooracle",
-      "ios": "https://apps.apple.com/app/id6840993876"
+      "ios": "https://apps.apple.com/app/id6840993876",
+      "icon": "img/icons/zooracle-512.png",
+      "detail": {
+        "long": {
+          "ko": "동물 타로 카드로 오늘의 이야기를 읽는 재미용 카드 리딩 앱이에요. 주제를 고르고 카드 한 장을 길게 누르면 움직이는 3D 동물이 나타나요. 카드 180장, 11가지 주제, 정방향과 역방향 이야기를 즐기고, 새로 만난 동물은 도감에 모여요. 여럿이 폰 하나로 하는 제비뽑기(카드 뒤집기, 사다리 타기)도 들어 있어요.",
+          "en": "Zooracle is a just-for-fun card reading app with tarot-style readings from animal cards. Pick a topic, then press and hold a card to reveal an animated 3D animal. Explore 180 cards, 11 topics, and upright and reversed stories, and every new animal joins your collection. It also has a group pick game on one shared phone: flip cards or ride the ladder.",
+          "ja": "Zooracleは、動く動物カードとカードにまつわる小さなお話を、遊びとして楽しむアプリです。テーマを選んでカードを１枚長押しすると、動く3Dの動物が顔を出します。180枚のカード、11のテーマ、正位置と逆位置のお話を楽しめて、新しく出会った動物は図鑑に加わります。１台のスマホをみんなで回すくじ引き（カードめくり、あみだくじ）も入っています。"
+        },
+        "shots": [
+          "img/shots/zooracle-1.png",
+          "img/shots/zooracle-2.png",
+          "img/shots/zooracle-3.png",
+          "img/shots/zooracle-4.png",
+          "img/shots/zooracle-5.png",
+          "img/shots/zooracle-6.png"
+        ]
+      }
     },
     {
       "id": "reelyouin",
@@ -54,7 +83,23 @@
         "ja": "スマホを傾けて魚を釣ろう"
       },
       "android": "https://play.google.com/store/apps/details?id=com.copybaracoding.reelyouin",
-      "ios": "https://apps.apple.com/app/id6845603318"
+      "ios": "https://apps.apple.com/app/id6845603318",
+      "icon": "img/icons/reelyouin-512.png",
+      "detail": {
+        "long": {
+          "ko": "폰을 낚싯대처럼 쥐고 찌를 던져 보세요. 입질이 오면 손목을 기울여 줄을 당기고 풀며 물고기와 힘겨루기를 해요. 새로 만난 물고기는 도감에 모으고, 친구에게 방 코드를 보내 3분 낚시 대결도 할 수 있어요. 첫 수역은 무료이고, 혼자 하는 낚시는 오프라인으로 즐겨요.",
+          "en": "Hold your phone like a fishing rod and cast. When a fish bites, tilt to pull or let out line and win the tug-of-war. Fill your fish journal with new species, or send a friend a room code for a three-minute fishing duel. The first area is free, and solo fishing works offline.",
+          "ja": "スマホを釣りざおのように持って、ウキを投げよう。アタリが来たら手首を傾けて糸を引いたりゆるめたりして、魚と力くらべ。新しい魚は図鑑に集めて、フレンドにルームコードを送れば3分間の釣り対決もできます。最初のエリアは無料、ひとりで遊ぶ釣りはオフラインでも楽しめます。"
+        },
+        "shots": [
+          "img/shots/reelyouin-1.png",
+          "img/shots/reelyouin-2.png",
+          "img/shots/reelyouin-3.png",
+          "img/shots/reelyouin-4.png",
+          "img/shots/reelyouin-5.png",
+          "img/shots/reelyouin-6.png"
+        ]
+      }
     },
     {
       "id": "gloryatlas",
@@ -69,7 +114,15 @@
         "en": "A web game: find on the globe where people did great things.",
         "ja": "偉人ゆかりの場所を地球儀で探そう"
       },
-      "web": "https://glory-atlas.com/"
+      "web": "https://glory-atlas.com/",
+      "icon": "img/icons/gloryatlas-512.png",
+      "detail": {
+        "long": {
+          "ko": "역사 속 인물이 무언가를 해낸 장소를 지구본에서 찾아 핀을 꽂는 장소 퀴즈 웹게임이에요. 하루에 두 문제, 정답에 가까울수록 점수가 높아요. 설치나 로그인 없이 브라우저에서 바로 할 수 있어요.",
+          "en": "A web quiz game: find the place on the globe where a person from history achieved something, and drop your pin. Two puzzles a day, and the closer you are, the higher you score. Play right in your browser, no install or sign-in needed.",
+          "ja": "歴史上の人物が何かを成しとげた場所を、地球儀の上で探してピンを立てる場所当てクイズのウェブゲームです。1日2問、正解に近いほど高得点。インストールもログインもいらず、ブラウザですぐに遊べます。"
+        }
+      }
     },
     {
       "id": "snowbound",

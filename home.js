@@ -16,7 +16,8 @@ const ua=navigator.userAgent,isAndroid=/Android/i.test(ua),isIOS=/iPhone|iPad|iP
 function link(s){return (isAndroid?s.android||s.web:isIOS?s.ios||s.web:s.web||s.android||s.ios?'app.html?id='+s.id:'')||''}
 // same tab everywhere: phones hand store links to the store app, PC stays on our own pages
 const tgt='';
-function image(s){return `<img class="icon" src="img/services/${e(icons[s.id]||'')}" alt="">`}
+// icon from the public list (512px PNG) first, the old bundled file as fallback
+function image(s){return `<img class="icon" src="${e(s.icon||(icons[s.id]?'img/services/'+icons[s.id]:''))}" alt="">`}
 function action(s,cls='open'){let url=link(s);return url?`<a class="${cls}" href="${e(url)}"${tgt} aria-label="${e(s.name[lang])} ${W[lang].open}">${W[lang].open}</a>`:`<span class="soon">${W[lang].soon}</span>`}
 function item(s){let url=link(s),img=image(s),icon=url?`<a class="icon-link" href="${e(url)}"${tgt} aria-label="${e(s.name[lang])} ${W[lang].open}">${img}</a>`:img;return `<article class="item">${icon}<div class="item-copy"><h3>${e(s.name[lang])}</h3><p>${e(s.about[lang])}</p>${action(s)}${isAndroid||isIOS?`<a class="more" href="app.html?id=${e(s.id)}">${W[lang].more}</a>`:''}</div></article>`}
 function hero(s,featured=true){let url=link(s);return `<article class="hero" style="--hero:${e(s.color||'#e3ddd2')}"><div class="hero-copy">${featured?`<span class="badge">${W[lang].featured}</span>`:''}<div><h2>${e(s.name[lang])}</h2><p>${e(s.about[lang])}</p>${action(s,'hero-open')}</div></div>${url?`<a class="hero-icon" href="${e(url)}"${tgt} aria-label="${e(s.name[lang])} ${W[lang].open}">${image(s)}</a>`:`<div class="hero-icon">${image(s)}</div>`}</article>`}
