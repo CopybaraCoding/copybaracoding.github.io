@@ -11,9 +11,12 @@ const W={ko:{intro:'게임을 만들고, 즐거움을 나눕니다.',title:'만�
 const icons={myanimalfarm:'myanimalfarm.webp',zooracle:'zooracle.png',reelyouin:'reelyouin.webp',gloryatlas:'gloryatlas.svg',snowbound:'snowbound.svg'};
 const option=document.body.dataset.option; let lang;try{lang=localStorage.getItem('copybara-language')}catch(e){};if(!W[lang])lang=/^ko/i.test(navigator.language)?'ko':/^ja/i.test(navigator.language)?'ja':'en';let data=null,failed=false,filter='all';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STORE_CC=['kr','us','ca','au','nz','sg','my','ph'];
+// Apple links without a country open the US store on PC browsers; pick the visitor's launch country (browser region, else KR for Korean)
+function iosLink(u){if(!/^https:\/\/apps\.apple\.com\/app\//.test(u||''))return u;let cc='';for(const l of (navigator.languages||[navigator.language||''])){const m=/-([a-z]{2})$/i.exec(l);if(m&&STORE_CC.includes(m[1].toLowerCase())){cc=m[1].toLowerCase();break}}if(!cc)cc=lang==='ko'?'kr':'';return cc?u.replace('apps.apple.com/app/',`apps.apple.com/${cc}/app/`):u}
 const ua=navigator.userAgent,isAndroid=/Android/i.test(ua),isIOS=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
 // phones go straight to their own store (Android Play→web, iOS App Store→web, GA rule 7); PC opens the app's detail page, which shows both stores
-function link(s){return (isAndroid?s.android||s.web:isIOS?s.ios||s.web:s.web||s.android||s.ios?'app.html?id='+s.id:'')||''}
+function link(s){return (isAndroid?s.android||s.web:isIOS?iosLink(s.ios)||s.web:s.web||s.android||s.ios?'app.html?id='+s.id:'')||''}
 // same tab everywhere: phones hand store links to the store app, PC stays on our own pages
 const tgt='';
 // icon from the public list (512px PNG) first, the old bundled file as fallback
