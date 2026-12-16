@@ -108,11 +108,11 @@
   <ul>
     <li><strong>Your date of birth</strong> is used on your device to work out your age group. It is not stored or sent.</li>
     <li><strong>Children</strong> (under 13 in the United States, under 14 in Canada and Korea, under 18 in Australia, New Zealand, Singapore, Malaysia and the Philippines) play on the device only: no ads, no online ranking. A parent can buy the one-time local pass.</li>
-    <li><strong>Online rankings</strong> show only your nickname, score and rank.</li>
+    <li><strong>Online rankings</strong> show your nickname, score and rank. The world ranking also shows the flag of the game region set in the app only if you agree.</li>
   </ul>
 </div>
 <p class="quick-links"><a href="myanimalfarm-delete-account.html">Delete your online account and records</a> <a href="mailto:copybaracoding@gmail.com">Privacy questions</a></p>
-<p class="notice-date">Effective date: December 10, 2026</p>
+<p class="notice-date">Effective date: December 10, 2026 / Updated: December 17, 2026</p>
 
 <details class="topic"><summary><h2 id="data-heading">1. What we collect and why</h2></summary>
 <div class="detail-body">
@@ -120,20 +120,24 @@
 <table><thead><tr><th scope="col">Data</th><th scope="col">When</th><th scope="col">Why</th></tr></thead><tbody>
 <tr><td>On-device records (Best 10, settings, local coins)</td><td>Always, on your device</td><td>Play the game on this device</td></tr>
 <tr><td>Country and age group (not your birth date)</td><td>First start</td><td>Choose local or online play</td></tr>
-<tr><td>Game player ID and security hashes</td><td>Online features, adults only</td><td>Run your online account, coins and scores</td></tr>
-<tr><td>Nickname, score, rank, ranking-rule agreement and reports</td><td>When you register for the online ranking</td><td>Show the ranking and handle reports</td></tr>
-<tr><td>Device and advertising identifiers, approximate location from IP, ad interactions</td><td>Ads, adults only (US 13+, Canada/Korea 14+, Australia/New Zealand/Singapore/Malaysia/Philippines 18+), collected by Google AdMob</td><td>Show ads and rewarded ads</td></tr>
+<tr><td>Game player ID and security hashes</td><td>Online features, eligible players only</td><td>Run your online account, coins and scores</td></tr>
+<tr><td>Game region, nickname, score, rank, ranking-rule agreement and reports</td><td>When you register for the online ranking</td><td>Show national and world rankings, display your region’s flag with your agreement and handle reports</td></tr>
+<tr><td>IP address</td><td>When the game contacts our server</td><td>Cloudflare and our server limit excessive requests to prevent abuse and outages. Cloudflare counts requests over about a minute. We do not store the IP address in the game database. Our game server does not use your IP address to track you or link it to your game record. Cloudflare handles its connection logs under its own terms.</td></tr>
+<tr><td>Country and time zone estimated by Cloudflare from your connection</td><td>Daily free coin reset</td><td>In the US, Canada, Australia and New Zealand, we use a valid time zone from Cloudflare if the country matches your game region. Otherwise we use the region’s default time zone. We save the local date and next reset time for your account.</td></tr>
+<tr><td>Google ID token, a hash of your Google account ID made for this purpose, linked guest account, link time and temporary proof</td><td>Optional Google sign-in on Android. On iOS you play as a guest only.</td><td>Link your account and restore online records. We check the ID token once per sign-in and do not store it. We do not save your Google name, email or photo in the game database.</td></tr>
+<tr><td>Device and advertising identifiers, approximate location from IP, ad interactions</td><td>Ads for eligible players (US 13+, Canada/Korea 14+, Australia/New Zealand/Singapore/Malaysia/Philippines 18+), collected by Google AdMob</td><td>Show ads and rewarded ads</td></tr>
 <tr><td>App Store or Google Play purchase record (product, purchase state, purchase token)</td><td>When you buy or restore the one-time local pass</td><td>Check the purchase on your device and turn on the pass. Not sent to our servers</td></tr>
 <tr><td>Emails you send us</td><td>Support and deletion requests</td><td>Answer you</td></tr>
 </tbody></table>
 </div>
+<p>The flag next to your nickname and score in the world ranking represents your game region. It does not indicate nationality or track your location. Registering a new nickname requires agreeing to rules that include showing the flag. Existing players who do not agree to show it stay listed without a flag. To hide just the flag, email your nickname to <a href="mailto:copybaracoding@gmail.com">copybaracoding@gmail.com</a>. No ID or reason is needed. We hide the flag without undue delay after reading your email. Your score and nickname stay. The app has no button for this yet.</p>
 <p>We do not ask for your real name, phone number, ID documents or payment details.</p>
 </div></details>
 
 <details class="topic"><summary><h2 id="providers-heading">2. Service providers and international processing</h2></summary>
 <div class="detail-body">
 <ul>
-<li><b>Cloudflare, Inc.</b> runs our game servers and database (online account, nickname, age group, scores, coins, reward checks). Data may be processed outside your country through Cloudflare's network.</li>
+<li><b>Cloudflare, Inc.</b> runs our game servers and database (online account, nickname, age group, scores, coins, reward checks, national and world rankings, game region and Google account links). Cloudflare handles connection data under its own terms. Data may be processed outside your country through Cloudflare's network.</li>
 <li><b>Google AdMob</b> (Google Asia Pacific Pte. Ltd. and applicable Google entities) serves ads. For rewarded ads the game sends your game player ID to Google, and our server receives Google's server-side verification to grant the reward. AdMob also collects device data under Google's own policy.</li>
 <li><b>Google Play and the Apple App Store</b> process payments under their own privacy policies. We never receive card details. The app checks the store's purchase record on your device only.</li>
 <li><b>Gmail</b>: support email. <b>GitHub Pages</b>: hosting of this page.</li>
@@ -145,6 +149,7 @@
 <div class="detail-body"><ul>
 <li>Device data: until you remove it from your device.</li>
 <li>Online account, nickname, age group, scores and coins: while you use online features; deleted when you delete your account.</li>
+<li>Google sign-in sessions last 30 days or until you sign out. Temporary proof for sign-in or recovery is valid for up to 10 minutes. Deleting your online account removes the link, including the hash and link time, the session and associated temporary proof.</li>
 <li>Minimal records that prevent re-creation after deletion: up to 30 days after deletion.</li>
 <li>Ranking reports: until handled or 30 days after receipt.</li>
 <li>Support emails: up to 30 days after your request is resolved.</li>
@@ -158,13 +163,13 @@
 <li><b>Canada, including Quebec:</b> players under 14 get the same local-only play, and a parent can buy the pass the same way.</li>
 <li><b>Australia, New Zealand, Singapore, Malaysia and the Philippines:</b> players under 18 get the same local-only play: no ads, no online ranking, and the game sends no requests to our servers. A parent can buy the one-time local pass the same way as in the United States.</li>
 <li><b>Korea:</b> players under 14 get local play without ads or ranking. A one-time local pass may be bought only after a guardian's approval by email.</li>
-<li>Age is self-declared and not verified. If you believe a child's data was collected online, contact us and we will delete it.</li>
+<li>Age is self-declared and not verified. If you believe a child's data was collected online, contact us to request deletion. A parent or legal guardian may also ask.</li>
 </ul></div></details>
 
 <details class="topic"><summary><h2 id="rights-heading">5. Your rights and deleting your data</h2></summary>
 <div class="detail-body">
 <p>You can ask to access, correct or delete your data, or withdraw consent, by emailing <a href="mailto:copybaracoding@gmail.com">copybaracoding@gmail.com</a>. We aim to reply within three Korean business days.</p>
-<p>In the app: <b>Settings → Privacy → Delete Online Account and Records</b>. Without the app, see the <a href="myanimalfarm-delete-account.html">deletion page</a>. Do not send passwords or ID documents. Deleting game data does not refund or erase your Google Play or App Store purchase history.</p>
+<p>You can <a href="myanimalfarm-delete-account.html">request deletion by email</a> without reinstalling. To remove online records, delete them before uninstalling via <b>Settings → Privacy → Delete Online Account and Records</b>. If you linked Google on Android, you can also reinstall and sign in with the same Google account for faster deletion in the app. An unlinked guest record has no email address or real name, so an email alone cannot identify your record. We cannot find a linked record by email address alone either. The game database stores only a hash of your Google account ID and no email address. We do not guess which record to delete from a nickname or score. If neither option works, we explain what we could and could not verify. Do not send passwords or ID documents. Deleting game data does not refund or erase your Google Play or App Store purchase history.</p>
 </div></details>
 
 <details class="topic"><summary><h2 id="security-heading">6. Security</h2></summary>
