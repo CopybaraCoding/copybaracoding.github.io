@@ -17,7 +17,17 @@
   .wrap { width: min(820px, calc(100% - 40px)); margin-inline: auto; }
   header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 22px; }
   .brand { font-size: 20px; font-weight: 800; color: var(--ink); text-decoration: none; }
-  .draft { padding: 14px 18px; margin-bottom: 20px; border-left: 4px solid #b3261e; background: #fdecea; font-size: 14px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; }
+  nav a { font-weight: 700; }
+  h3 { margin: 22px 0 6px; font-size: 17px; line-height: 1.5; }
+  section { scroll-margin-top: 10px; }
+  th[scope="row"] { width: 24%; }
+  @media (max-width: 520px) {
+    .wrap { width: calc(100% - 28px); }
+    .hero { padding: 18px; }
+    th, td { padding: 6px; }
+    th[scope="row"] { width: 29%; }
+  }
   .hero { padding: 28px; background: var(--pale); border-radius: 8px 8px 36px 8px; }
   h1 { margin: 0 0 12px; font-size: clamp(26px, 4.5vw, 36px); line-height: 1.3; }
   h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.4; }
@@ -44,14 +54,26 @@
   <h1>Privacy Policy</h1>
   <p>This policy applies to the Reel You In app.</p>
   <ul>
-    <li>Copybara Coding operates no game accounts or sign-in. The app has no ads. It connects to a match server only for friend matches.</li>
+    <li>Copybara Coding operates no game accounts or sign-in. The app does not display third-party ads. Live matches and device transfers use our game server. The list of other services comes from GitHub Pages.</li>
     <li>Your progress is saved on your device. Your device settings may allow some data to be backed up and restored.</li>
-    <li>You can unlock the full game with a one-time purchase. The store processes payments and Unity IAP processes purchase events.</li>
+    <li>The app may connect to your store at startup. Buying the full game is optional. The store handles payment and Unity IAP processes purchase events.</li>
   </ul>
-  <p class="date">This policy takes effect when it is first published. Last updated on 2026-12-11.</p>
+  <nav aria-label="Quick links"><a href="#deletion">Deletion and contact</a><a href="#children">For children</a><a href="#duel">Friend matches</a><a href="#move">Transfers</a><a href="#transfers">International processing</a><a href="#retention">Retention and disposal</a></nav>
+  <p class="date">Published <time datetime="2026-12-17">17 December 2026</time> · Effective <time datetime="2026-12-24T09:00:00+09:00">24 December 2026 at 09:00 KST</time> · <a href="./reelyouin-privacy-policy-en-20261211.html">Previous policy, in force until then</a></p>
 </div>
 
-<section>
+<section id="basis">
+  <h2>Why we use your information</h2>
+  <p>Under South Korea’s Personal Information Protection Act, we process the following data without consent on the grounds below. Each section describes the data and how long it is kept.</p>
+  <ul>
+    <li><strong>Services you request</strong> · Under Article 15(1)(4), we use the information needed to save and play the game, buy or restore it (sections 1–2), save or share pictures (4), run live matches and blocks (5), transfer records (6), display the list (6-1) and help you with those features (7).</li>
+    <li><strong>Preventing abuse</strong> · Under Article 15(1)(6), we process request counts, derived identifiers, reports, verification status and restriction IDs to the extent our legitimate interests in protecting other players and preventing disruption clearly outweigh your rights (5–6). We do not use these data for advertising.</li>
+    <li><strong>Legal duties</strong> · Under Article 15(1)(2), we use the information necessary to handle rights requests and retain records required by law (7).</li>
+  </ul>
+  <p><strong>Where separate consent is required</strong> · Section 5 explains what opponents receive and section 6-2 covers international processing. Before your first live match we ask for consent to disclosure, separately from the game rules (Article 17(1)(1)).</p>
+</section>
+
+<section id="device">
   <h2>1. Information stored on your device</h2>
   <div class="scroll"><table>
     <tr><th scope="col">Item</th><th scope="col">What it is for</th><th scope="col">Storage and deletion</th></tr>
@@ -60,71 +82,148 @@
     <tr><td>Full game unlock status</td><td>Remembering the unlock status on the device</td></tr>
   </table></div>
   <p>Device motion controls fishing. Please keep your real name and contact details out of your nickname.</p>
-  <p>Depending on your device’s backup settings, a backup may restore some of your progress when you reinstall the app or change devices. Manage backup copies in your device settings. Copybara Coding does not operate or access these backups.</p>
+  <p>Device backups may include progress, acceptance of match rules, live match consent, the result of the birth year check, block lists, proof of purchase, reconnection details, a transfer installation ID and a code awaiting confirmation. Android includes shared preferences in backup and device migration. The app does not access your backup copies. Manage them in your device’s backup settings.</p>
+  <p>The app compares a file excluded from backup with a marker in preferences. If preferences contain a marker but the file is missing or differs, the app treats this as a restore. It clears proof of purchase, match seat, transfer installation ID, pending code, both consent records and the result of the birth year check. You must accept the rules again for your next live match. The next time you use live matches or device transfers, you must enter your birth year again. For live matches, you must also consent again to sharing with your opponent. The app skips this reset if the preference marker is missing or file operations fail. Progress, unlock status and player ID remain.</p>
 </section>
 
-<section>
+<section id="purchase">
   <h2>2. Full game purchases and Unity IAP</h2>
-  <p>The full game is a one-time purchase through your device’s app store. The store handles payment and keeps the purchase record. The app checks purchase status with the store to unlock or restore the full game. Copybara Coding does not receive your card number. <a href="https://policies.google.com/privacy?hl=en">Privacy policy for the store that issues purchase tokens</a> · <a href="https://www.apple.com/legal/privacy/data/en/app-store/">App Store &amp; Privacy</a></p>
+  <p>The full game is a one-time purchase through your device’s app store. The store handles payment and keeps the purchase record. The app checks purchase status with the store to unlock or restore the full game. Copybara Coding does not receive your card number. <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a> · <a href="https://www.apple.com/legal/privacy/data/en/app-store/">App Store &amp; Privacy</a></p>
+  <p>At startup, the app may connect to the store to check products and purchase history before you buy anything. It may store the type and value of your proof of purchase on the device for hosting rooms and transferring progress.</p>
+  <p>When the app confirms that you have lost the entitlement, it clears the stored proof. Deleting the app may leave your purchase history with the store.</p>
   <div class="scroll"><table>
-    <tr><th scope="row">Recipient</th><td>Unity Technologies S.F. (United States) acts as our processor for store purchase integration and revenue reporting. It acts as an independent controller when it uses transaction data for its own accounting, audits, legal obligations, security or fraud prevention. Data may be processed in the United States and other countries where Unity operates its services; the actual processing country may differ from the recipient's location. See the <a href="https://docs.unity.com/en-us/iap/privacy-and-consent/overview">Unity IAP privacy overview</a> for its privacy request process.</td></tr>
-    <tr><th scope="row">Data</th><td>Product, price, transaction ID, store purchase response or receipt, device, installation and session identifiers, device model, operating system, language and app version. It may also include error and crash logs, diagnostics and performance data from the purchase process. Unity may use the request IP address to estimate the country.</td></tr>
+    <tr><th scope="row">Recipient</th><td>Unity handles store integration and revenue reporting. Unity says it may also use transaction data for its own accounting, audits, legal obligations, security and fraud prevention. Processing may take place abroad. <a href="https://docs.unity.com/en-us/iap/privacy-and-consent/overview">Unity IAP privacy and rights requests</a></td></tr>
+    <tr><th scope="row">Data</th><td>Product, price, transaction ID, store purchase response or receipt, user, device, installation and session identifiers, device model, operating system, language and app version. This may include errors, crash logs, diagnostics and performance data from purchases. Unity may estimate the country from the request IP address.</td></tr>
     <tr><th scope="row">Purpose</th><td>Processing purchase events, identifying duplicate transactions, reporting revenue and operating the purchase feature.</td></tr>
-    <tr><th scope="row">When and how</th><td>Unity IAP sends events over encrypted HTTPS as a purchase starts, succeeds, fails or is processed.</td></tr>
-    <tr><th scope="row">Retention</th><td>Unity keeps transaction data for as long as needed to operate the service. Store transaction IDs are used to prevent duplicate processing and report revenue. IAP service logs are kept for 30 days.</td></tr>
-    <tr><th scope="row">Your choice</th><td>Buying the full game is optional. You can play the first area for free. Unity processes events needed to operate the purchase flow.</td></tr>
+    <tr><th scope="row">When and how</th><td>During the purchase flow, Unity IAP sends events such as purchase initiation, success and failure over HTTPS. Purchase events are sent regardless of advertising consent.</td></tr>
+    <tr><th scope="row">Retention</th><td>The SDK holds device details in memory only until sent to Unity. Unity keeps transaction data, including transaction IDs, as long as needed to run the service, prevent duplicates and report revenue. For its own uses, Unity keeps data as needed for accounting, audits, security and legal duties. IAP service logs are kept for 30 days.</td></tr>
+    <tr><th scope="row">Your choice</th><td>You can play the first area without buying. The app may connect to the store at startup even if you never buy or restore. There is no separate switch for sending purchase events.</td></tr>
   </table></div>
   <p>See the <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Privacy Policy</a> and the <a href="https://docs.unity.com/en-us/iap/privacy-and-consent/overview">Unity IAP privacy overview</a> for details.</p>
 </section>
 
-<section>
-  <h2>3. Children and purchases by minors</h2>
-  <p>The app does not ask for your date of birth. A parent or guardian may need to approve a purchase depending on your store family settings. In South Korea, a minor or their legal guardian can cancel a purchase contract made without the guardian's consent. For cancellation or a refund, check the store's process or contact us below.</p>
+<section id="children">
+  <h2>3. For children and guardians</h2>
+  <p><strong>It’s fine to fish on your own.</strong> When you play a friend, they can see your nickname and score. Keep your real name, school, contact details and private facts like your health out of your nickname. Anyone with your transfer code could get your game record. Use it only on your own device. If someone bothers you, block or report them and <a href="#deletion">ask us for help</a> with a trusted adult.</p>
+  <p>Where required by law, the app checks your store’s age range signal and Google Play’s age verification and parental approval status for significant changes on your device at startup. It uses these only for age safeguards, discards the original values after making a decision and keeps only the restriction in memory for that session. It sends none of this to our game server, analytics or advertising services.</p>
+  <p>If your store indicates you are under 13, Google Play requires age verification or parental approval is pending or declined, the app restricts live and challenge matches, device transfers and the list of other services. Solo fishing, match history and store purchases remain available. Please verify your age in the Play Store if prompted. The app rechecks verification or approval restrictions when you return. A missing initial signal adds no restriction. A failed recheck keeps the existing restriction.</p>
+  <p>Enter your birth year the first time you use live matches or device transfers. On your device, the check passes if the current year is at least 15 years later than your birth year. We do not save, log or send your birth year. The device keeps only a pass or, if access is restricted, the year you answered. You can try again when the year changes. Solo fishing and challenge matches do not require this check. Store restrictions still apply separately. Guardians can exercise a child’s rights under section 7.</p>
+  <p>Your store family settings may require a parent or guardian to approve purchases. In South Korea, a minor or their legal guardian may cancel a purchase made without the guardian’s consent when that consent was required. For cancellations or refunds, check the store’s process or contact us below.</p>
 </section>
 
-<section>
+<section id="photos">
   <h2>4. Saving and sharing pictures</h2>
   <p>Saving a catch picture adds a game image to your device's photo library. Sharing opens the operating system's sharing menu so you can choose an app. If you use photo sync, the service may copy the picture. Manage library and shared copies on the device or in the relevant service.</p>
+  <p>Match pictures may show nicknames. A temporary copy may remain on the device even if you cancel sharing. On Android, the next time you share a picture the app clears sharing copies older than 24 hours.</p>
 </section>
 
-<section>
-  <h2>5. Friend matches (live one-on-one)</h2>
-  <p>Friend matches are optional. If you do not use them, none of the information below is sent to a server. When you create a room or join one with a room code, the app connects to the match server. The other player in your room sees your nickname, title, the 4-character tag next to your name, and your casts, hooks, catches and score during the match. Please keep your real name, contact details and school name out of your nickname.</p>
+<section id="duel">
+  <h2>5. Friend matches</h2>
+  <p>Friend matches are optional. Creating, joining or reconnecting to a live room contacts the server. <strong>The one other player in your room</strong> can see your nickname, title, four-character tag, appearance, casts, hooks, catches, scores and results. The tag is the first four characters of your random player ID. Leave out real names, school, contact details and anything else you want to keep private.</p>
+  <p>The other player’s app receives your full game status to limit the fishing spots you can both select, and your readiness, connection and play status to display the match. It receives a derived ID for blocking and reporting, and a separate value derived from both players’ IDs to group results by opponent. It does not receive your full player ID or proof of purchase.</p>
+  <p>Live status is used during play. A name or tag, appearance, pair ID, match ID, time, fishing spot, scores and result can remain on the opponent’s device until they clear history or app data. Block details can remain until unblocked or data is cleared. Opponents manage copies they save or share. </p>
+  <p>After you pass the birth year check and before your first live match, we tell you who receives what, why, when and how, for how long and what happens if you decline. We ask for consent separately from the match rules. While you share a room, the game server sends the information encrypted to the other player. If the other player is abroad, the information goes to that country. If you decline, only live matches are unavailable. The age restrictions in section 3 apply separately. You can withdraw consent at any time under “View rules” on the friend match screen. After that we stop sending the information. Your opponent manages records already saved on their device. Your device keeps your consent choice until withdrawal or reset.</p>
   <div class="scroll"><table>
-    <tr><th scope="row">Recipient</th><td>Cloudflare, Inc. (United States) runs the match server as our processor. Room data is stored in a Cloudflare data center near where the room was first created, and connections may pass through a data center near you in another country. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a></td></tr>
-    <tr><th scope="row">Data</th><td>Nickname, a random per-install player ID created by the app, title, 6-digit room code, reconnection token, chosen fishing spot, and match progress and results. Your IP address is processed when you connect.</td></tr>
-    <tr><th scope="row">Purpose</th><td>Creating and joining rooms, showing your opponent, running and scoring the match, and restoring dropped connections. We use your IP address only to limit how often you create, join or reconnect to rooms. We do not store your original IP address. To count how many rooms you can create per day, we keep an identifier derived using a secret unique to that day and its count for up to 24 hours, then delete them.</td></tr>
-    <tr><th scope="row">When and how</th><td>From when you create or join a room until the match ends, over encrypted connections (WSS and HTTPS).</td></tr>
-    <tr><th scope="row">Retention</th><td>After a match ends, the result stays viewable for 5 minutes; the room then closes and its server data is deleted within 1 minute. A room that never starts closes after at most 10 minutes, or about 40 seconds after everyone leaves, and is deleted within 1 minute. We keep the derived IP identifier for up to 24 hours. For recovery and security, Cloudflare may keep backup copies of deleted data and connection logs for up to 30 days. Match history also stays on your device and is managed as described in section 1.</td></tr>
-    <tr><th scope="row">How to opt out</th><td>Do not use friend matches. Solo fishing works without the match server.</td></tr>
+    <tr><th scope="row">Recipient</th><td>We use servers provided by Cloudflare, Inc. Connections and storage may involve other countries. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a></td></tr>
+    <tr><th scope="row">Data</th><td>In addition to the information above, we process an app-generated random player ID, version information, entry request ID, six-digit room code, room ID, seat token, fishing spot, match and attempt IDs, in-game casting coordinates and results. We process your IP address when you connect.</td></tr>
+    <tr><th scope="row">Purpose</th><td>We use this data to run rooms, show opponents, calculate scores, reconnect players, handle reports and prevent abuse. We use IP addresses to limit requests to create, join or reconnect to rooms, report players and transfer progress.</td></tr>
+    <tr><th scope="row">When and how</th><td>We use encrypted HTTPS and WSS for creating and joining rooms, playing, reconnecting and reporting.</td></tr>
+    <tr><th scope="row">Retention</th><td>The lobby lasts up to 10 minutes, results up to 5 minutes and the room up to 30 minutes in total. A lobby may close about 40 seconds after a disconnection. Room data is scheduled for deletion about one minute after closing. We clear the request ID, token hash, room ID, candidate codes and status used to retry room creation at the first daily cleanup at least 30 minutes after issue.</td></tr>
+    <tr><th scope="row">How to opt out</th><td>Do not connect to live rooms or send live reports. Solo fishing works without the match server.</td></tr>
   </table></div>
-  <p><strong>Creating a room.</strong> Hosting requires the full game. When available, the app sends the match server a purchase token or transaction ID from your app store purchase record. We may check with the store that the purchase is valid when needed. When we do, the server uses a hash of the purchase identifier for the daily room limit and caches the result for up to 72 hours for a valid purchase or one hour for a negative result. It does not keep the original purchase identifier or receive card numbers. Joining by code does not send this purchase identifier.</p>
-  <p>Your device keeps a list of players you block. When you create a room, the app sends the duel server up to 200 identifiers made from the IDs of players you most recently blocked. The server uses these to refuse entry to your room and deletes the list with the room. When you send a report in the app, the duel server uses the room code and your seat token to check who played. It records the time, the reason, the other player's nickname and identifiers made from each player's ID. If it cannot confirm the room or seat, it makes your report identifier from your seat token. We keep reports for up to 90 days and use them only to review reports and limit abuse.</p>
-  <p>If three different reporters with confirmed seats report a player within 30 days, opponents see “Angler” in place of that player's nickname starting with their next duel. A player ID that breaks the rules may lose access to duels. You can also send more details by email if you choose.</p>
+  <p><strong>Hosting</strong> requires the full game. If proof is available, the app sends the store type and purchase token or transaction ID to the game server. Ordinary joins do not send it. The server configuration for this version disables store lookups for hosting and transfers as well as stand-alone purchase checks. It does not count rooms per proof. The device still checks purchases with the store.</p>
+  <p>The game server does not store the original proof in its game databases. For outgoing transfers it checks the format and uses a derived value to count daily sends.</p>
+  <p><strong>Blocking in a live match</strong> makes you leave the room. When hosting, you send up to 200 derived IDs for recently blocked live opponents. The server uses this list to prevent entry and deletes it with the room.</p>
+  <p><strong>Live reports.</strong> If another player reports you, the operator in section 7 collects and holds the report. The server checks participation using the room code, room ID and seat token. It records the time, reason, reported nickname, identifiers derived from both players’ IDs and verification status. If verification fails, it derives the reporter’s identifier from the seat token instead. We use Cloudflare to process these reports for review and abuse prevention and clear them after 90 days. Email reports go to Gmail. See section 7 for <a href="#deletion">our name, email address and how to request access or correction</a>.</p>
+  <p>Reports on the same player from the same reporter ID within 24 hours count once. Daily limits are five per reporter ID and 300 overall, including at most 60 unverified reports. Verified and unverified reports are distinguished during review.</p>
+  <p><strong>Automatic name hiding and restrictions</strong> · When you create or join a room, we check reports from the past 30 days. If at least three distinct reporter IDs have verified seats, your opponent sees “Angler” instead of your name. Unverified reports do not count. Hiding or restrictions may not apply during a check outage. If the operator restricts hosting and joining for a rule violation, a separate derived ID is kept to prevent re-entry until the restriction is lifted. It does not expire automatically after 90 days. The operator reviews restrictions on appeal. When a restriction is no longer needed, the operator lifts it and deletes the restriction ID. You can ask for an explanation and review under section 7.</p>
+  <p><strong>Challenge matches.</strong> Your device compares challenges and results. Copied or shared text may include your nickname, title, four-character tag and match record. Copies can remain on the clipboard and in the app you choose. When you block someone, the app saves a value derived from the four-character tag on your device and hides the name. It may hide others with the same tag. Hosting a live room does not send this value. Backups and optional transfers may include the list (sections 1 and 6).</p>
+  <p>Reporting a challenge match opens your mail app without sending a report to the match server. You can also email details about a live report. The subject includes the other player’s nickname and tag, plus part of an identifier for live matches. We receive the email only if you send it.</p>
+  <p>Your device stores blocked identifiers and available nicknames shown at the time of blocking. Unblocking removes that entry. To limit repeated requests, it also stores hosting and joining times, report and unblock targets and times, and retry times. It uses up to a day of activity and clears older entries on the next save. Clearing match history removes local results and completed code comparisons. Ongoing matches and challenges awaiting replies remain.</p>
+  <p><strong>Request limits</strong> · The game server keeps raw IP addresses out of daily counters and transforms them using a different value each day. The limits below cover daily room grants, transfer sends and transfer lookups. Players on the same network share its limits.</p>
+  <div class="scroll"><table>
+    <tr><th scope="col">Daily scope</th><th scope="col">Rooms</th><th scope="col">Sends</th><th scope="col">Lookups</th></tr>
+    <tr><th scope="row">All players</th><td>300</td><td>300</td><td>800</td></tr>
+    <tr><th scope="row">IPv4 address or IPv6 /64</th><td>30</td><td>20</td><td>40</td></tr>
+    <tr><th scope="row">Additional IPv6 /48 limit</th><td>75</td><td>60</td><td>200</td></tr>
+  </table></div>
+  <p>Retrying the same room grant does not count again. Lookups include missing and expired codes. Completion confirmations are outside daily send and lookup caps. Cleanup of daily derived values and counts starts at 09:00 Korea time (00:00 UTC) each day. Delayed jobs can delay deletion. See section 7-1 for recovery copies.</p>
   <p><a href="./reelyouin-rules-en.html">Read the full friend duel rules</a></p>
 </section>
 
-<section>
+<section id="move">
   <h2>6. Moving to another device</h2>
-  <p>Moving to another device is optional, and sending requires the full game. If you do not press it, none of the information below is sent to a server. When you choose “Send from this phone” and then “Make a code”, the app uploads one bundle of your game record to the server and receives an 8-character move code. Entering that code on the new device downloads the record so you can keep playing.</p>
+  <p>Transfers are optional. Sending and receiving require the birth year check in section 3. The app can still confirm a transfer already received without repeating this check. Sending also requires the full game. Choosing “Make a code” uploads your record and returns an eight-character code. Your original device keeps its record. <strong>Even a preview downloads the entire bundle.</strong> More than one device can download it while the code is valid. Keep the code private.</p>
   <div class="scroll"><table>
-    <tr><th scope="row">Recipient</th><td>As in section 5, Cloudflare, Inc. (United States) runs the server as our processor.</td></tr>
-    <tr><th scope="row">Data processed</th><td>Nickname, level, journal count, the game record listed in section 1 (progress, journal, fishing records, gear and settings), the time it was sent and the app version. Whether you own the full game and payment details are not part of the bundle. Separately, the app sends a purchase token or transaction ID from your app store purchase record and a random install ID. Your IP address is processed when you connect.</td></tr>
-    <tr><th scope="row">Purpose</th><td>Moving your game record to another device, a daily limit (5 per device and per purchase) and abuse prevention. The server checks the format of the purchase identifier and uses its hash to limit requests. We may check with the store that the purchase is valid when needed.</td></tr>
-    <tr><th scope="row">When and how</th><td>Sent over an encrypted connection (HTTPS) when you press send or receive.</td></tr>
-    <tr><th scope="row">Retention</th><td>The bundle is deleted as soon as the new device finishes receiving it, and after 7 days from creation if it is never received. Making a new code deletes the earlier bundle. The move code, purchase token or transaction ID, and install ID are not stored as they are; only values derived from them (hashes) are used. Daily counts and the derived IP value are kept for up to 24 hours. The original IP address is not stored. Cloudflare may keep recovery copies of deleted data and access logs for up to 30 days for service recovery and security.</td></tr>
+    <tr><th scope="row">Recipient</th><td>We use Cloudflare, Inc. servers as described in section 5.</td></tr>
+    <tr><th scope="row">Data processed</th><td>We send your nickname, appearance, level, journal and collection count, progress, fishing records, gear, language, settings, block list identifiers, time sent and app version. Sending also transmits a random transfer installation ID, store type and purchase token or transaction ID separately. We process your IP address when you connect.</td></tr>
+    <tr><th scope="row">Purpose</th><td>We transfer records and prevent abuse. Sends are limited to five per installation and five per purchase per day, subject also to the network and overall limits above.</td></tr>
+    <tr><th scope="row">When and how</th><td>Sending, previewing and confirming after applying the record use encrypted HTTPS. Preview and confirmation send the code. If confirmation fails, the device keeps the code and may retry on the next launch.</td></tr>
+    <tr><th scope="row">Retention</th><td>The server deletes the bundle when it processes confirmation. A new code from the same installation replaces the previous bundle. Downloads stop after seven days from issue or ten successful lookups in total, whichever comes first. The tenth lookup does not trigger immediate deletion. Scheduled cleanup removes records in batches after seven days. The server stores hashes of the code and installation ID with the bundle. It does not store the original code, installation ID or proof of purchase. See section 5 for daily counts and section 7-1 for recovery copies.</td></tr>
     <tr><th scope="row">How to refuse</th><td>Do not use this feature. The game works the same without it.</td></tr>
   </table></div>
-
-  <h2>7. Your rights and contact</h2>
-  <p>You or your legal guardian may request access, correction, deletion, restriction or, where applicable, withdrawal of consent. Manage local game data, photos, backups and store purchase records in the relevant feature or service. Match server room data is deleted automatically after the periods in section 5, and move bundles after the periods in section 6. For data processed by Unity, use the request process linked in section 2.</p>
-  <p>Privacy contact: Copybara Coding · <a href="mailto:copybaracoding@gmail.com">copybaracoding@gmail.com</a></p>
-  <p>We use your email address and message to reply and resolve the issue. The person handling the request can access them. We delete them once they are no longer needed, or at the end of any legally required retention period.</p>
+  <p>Applying a transfer merges both block lists, including values derived from challenge match tags, without duplicates. The bundle excludes nicknames saved when blocking, acceptance of match rules, live match consent, the birth year check result, player ID, match seats and history, wrist calibration, the full game entitlement and proof of purchase. Older versions may send a rules choice. This version ignores it and keeps the receiving device’s choice. A local copy of previous progress may remain for undo. Undo also restores the previous block list.</p>
 </section>
 
-<section>
+<section id="services">
+  <h2>6-1. Other services</h2>
+  <p>Opening “More from Copybara Coding” loads a public list over HTTPS from GitHub Pages (GitHub, Inc.). The app skips the request if it is in progress or the list has already loaded this session. After a failure, it may retry the next time you open the screen. GitHub logs and stores your IP address for security. The app does not add your nickname, account information, installation ID or purchase information to this request. You can play without opening the screen. Selecting a link opens the relevant store or website. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a></p>
+</section>
+
+<section id="transfers">
+  <h2>6-2. Service providers and international transfers</h2>
+  <p>We operate the game from South Korea. The countries below reflect the providers’ published coverage. Actual locations vary by service and connection. Courts, law enforcement and other authorities abroad may access data processed there under local law.</p>
+  <p>Article 28-8(1)(3)(a) of South Korea’s Personal Information Protection Act allows disclosure of the required details in this policy for outsourced processing or storage abroad necessary to enter into or perform your contract. This route does not cover disclosure to an opponent or a provider’s independent use. Where separate consent is needed for disclosure or international transfer, Articles 17(1)(1) and 28-8(1)(1) apply respectively.</p>
+  <div class="scroll"><table>
+    <tr><th scope="row">Cloudflare, Inc.<br><a href="mailto:privacyquestions@cloudflare.com">privacyquestions@cloudflare.com</a></th><td>When you host, join, play, reconnect, report a live match or request a device transfer, we send the relevant data from sections 5–6 over HTTPS or WSS. These include IP addresses, IDs, match, report and block data, purchase proof and records to transfer. Cloudflare handles connections, storage, errors and abuse prevention.<br>Section 3 of its <a href="https://www.cloudflare.com/privacypolicy/southkorea-addendum/">South Korea addendum</a> lists transfers to Cloudflare and its subsidiaries in the US, UK, Singapore, Australia, Germany, Portugal, France, Japan, Canada, the Netherlands, UAE, India, Mexico, Malaysia and Sweden. <a href="https://developers.cloudflare.com/durable-objects/reference/data-location/">Game storage</a> defaults to a location near the first request with no fixed country.<br>Rooms close within 30 minutes. Reports are kept for 90 days and restriction IDs until lifted. Transfer records are cleared on completion, replacement or cleanup after seven days. See sections 5–6 for counters and cleanup times and 6-3 and 7-1 for logs and recovery copies. To decline, skip live rooms, server reports and transfers. You can still fish solo. <a href="https://www.cloudflare.com/gdpr/subprocessors/">Subprocessors</a></td></tr>
+    <tr><th scope="row">Unity Technologies SF<br>Unity IAP<br><a href="mailto:unity-iap-contact@unity3d.com">unity-iap-contact@unity3d.com</a></th><td>When a purchase starts, succeeds or fails, Unity IAP sends the product, transaction, receipt, ID, device and diagnostic data described in section 2 over HTTPS for store integration, deduplication and revenue reporting. <a href="https://unity.com/legal/subprocessors">Unity lists possible processing locations for Google Cloud Platform services including IAP</a> in the US, Australia, Belgium, Brazil, Germany, Singapore and Taiwan.<br>Service logs are kept for 30 days and transactions as long as needed to run the service. Section 2 covers Unity’s own uses, including accounting, audits and security, and their retention periods. To decline, skip purchases and restores. You cannot newly unlock or restore the full game but can play the first area. Startup store connections are separate. You cannot turn off purchase events alone.</td></tr>
+    <tr><th scope="row">The other player in your room</th><td>If your opponent is abroad, the data shared with them in section 5 travels over an encrypted connection via our game server to their device in their country when you join, play or reconnect. The app does not determine their country. This supports match display, fishing spot selection, results, blocking and reporting. Results may remain until they clear history or app data, and blocks until removed or app data is cleared. To decline, refuse live match consent or withdraw it as described in section 5. Live matches will then be unavailable.</td></tr>
+    <tr><th scope="row">GitHub, Inc.</th><td>Requesting the list or opening these policy or rules pages sends connection information over HTTPS. GitHub Pages serves the files and logs IP addresses for security. Processing may include the US. Retention varies by purpose and legal duty. GitHub does not specify a fixed period for Pages visitor IP logs in its notice. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy and contact</a></td></tr>
+    <tr><th scope="row">Google Play · App Store</th><td>At startup, purchase or restoration, the app exchanges product and purchase status data described in section 2 with the store through its billing system. Stores manage transactions for payment, redownloads and legal duties. Google’s retention depends on purpose and legal duties. Apple says it keeps purchase and download data for at least 10 years for most customers. Periods vary by region. <a href="https://support.google.com/policies/answer/9581826?hl=en">Contact Google</a> · <a href="https://www.apple.com/legal/privacy/contact/">Contact Apple</a></td></tr>
+    <tr><th scope="row">Google Gmail</th><td>If you send us a message, the address, content and attachments in section 7 travel by email. We receive, answer and store messages in Gmail. Google operates servers worldwide. Messages in Trash are deleted after 30 days unless permanently deleted sooner. Google’s general deletion policy says encrypted backups may retain data for up to 6 months. <a href="https://policies.google.com/technologies/retention?hl=en">Google retention</a></td></tr>
+  </table></div>
+  <p>If you skip the list or external links you cannot view those pages. We cannot handle requests by email unless you contact us. For data already sent, you can <a href="#deletion">request restriction or other action</a>.</p>
+</section>
+
+<section id="automatic">
+  <h2>6-3. Automatic collection and safeguards</h2>
+  <p>The app automatically stores preferences and random identifiers on your device. Connections involve your IP and request information needed for communication. The store and Unity IAP can automatically process data in section 2. The app does not display third-party ads or set cookies for targeted ads. It sets no custom cookie value for the list request. Default headers or cookies handled by websites and network software can vary by site and device.</p>
+  <p>Browser privacy settings let you block or clear cookies, which can limit website features. Those settings do not stop app connections or IP processing. Clearing app data can erase progress. Required preferences and identifiers may be created again on restart.</p>
+  <p>Connections to the game server are encrypted. We separate player and administrator authentication and limit requests. The server hashes authentication values and certain identifiers. We treat derived values as personal information because they can distinguish players or devices.</p>
+  <p>This server configuration turns off automatic Workers invocation logs. The game limits its own warnings to error types. For purchase check failures, it logs only the store, authentication or lookup stage, and status code or error category. Warnings omit request bodies, purchase proofs and raw exceptions. Provider metadata such as time and request identifiers, uncaught exceptions and firewall records are separate. <a href="https://developers.cloudflare.com/workers/observability/logs/workers-logs/">Workers Logs</a> has a seven-day retention limit. Cloudflare makes security events available for up to 31 days. This does not set a deletion deadline for all connection data.</p>
+  <p>The operator is responsible for restricting access to what the task requires, securing devices and records with locks, reviewing administrator access and downloads, and applying security updates. Providers that process or receive data from us must offer protection at least equal to this policy and the app stores’ requirements.</p>
+</section>
+
+<section id="deletion">
+  <h2>7. Deletion requests and privacy contact</h2>
+  <p><strong>Copybara Coding privacy and complaints contact</strong> · The business owner handles requests directly. <a href="mailto:copybaracoding@gmail.com">copybaracoding@gmail.com</a></p>
+  <p>The business owner serves as both the Data Protection Officer (DPO) for Singapore and the person in charge of the protection of personal information for Québec.</p>
+  <p><strong>To ask for deletion,</strong> email us with “Data deletion request” in the subject and tell us which feature you used and approximately when. No game account is needed. Do not send passwords, original purchase proofs or receipts, seat credentials, transfer codes or copies of ID documents.</p>
+  <p>You, your legal guardian or an authorized representative may request access, correction, deletion, restriction, withdrawal of consent and portability where applicable. You may ask about sources other than you, including store purchase results and other players’ reports or blocks, our purposes and your rights to restrict processing or withdraw consent. Respect other people’s privacy and rights.</p>
+  <p>We check the minimum details needed to identify your record and verify authority. If a nickname or four-character tag is insufficient, we explain what further checks are needed. We do not disclose unverified records or other people’s data. We reply with the action taken or reasons for any limits and how to appeal. Reply to the same address for review.</p>
+  <p>In South Korea, we generally provide access or notify you of the outcome of correction, deletion or restriction within 10 days of receiving the request. Lawful limits may apply, including statutory retention and protection of other people’s rights. If access must be delayed for good cause, we explain why and provide it promptly once the reason ends.</p>
+  <p>You can ask for an explanation and human review of name hiding or limits in section 5. You may reject a fully automated decision that significantly affects your rights or obligations unless a legal exception applies.</p>
+  <p>Clear match history to manage local results and clear app data to remove local settings. Manage pictures, backups and store records on your device or with the relevant service. Deleting the app does not delete server reports, restrictions, transfer records or emails. Contact us about information we control.</p>
+  <p>For data Unity processes on our behalf, we verify and forward your request to Unity. For Unity’s own use, contact Unity IAP directly at the email address in section 6-2. Both routes may be needed for the same transaction.</p>
+  <p>We use the sender address, subject, message, attachments you send, verification and outcome to answer questions and handle reports and rights requests. We delete routine correspondence and verification material without delay once the matter is resolved and the data are no longer needed. Only records subject to legal retention are kept separately as described below.</p>
+  <p>For help in South Korea, call the Privacy Infringement Report Center (118) or the Personal Information Dispute Mediation Committee (1833-6972).</p>
+</section>
+
+<section id="retention">
+  <h2>7-1. Statutory records and disposal</h2>
+  <p>Under Article 6 of South Korea’s Act on the Consumer Protection in Electronic Commerce and Article 6 of its Enforcement Decree, transaction records we are legally required to keep are held separately for that purpose for the periods below. These periods do not automatically apply to temporary server purchase checks, all inquiries or match reports.</p>
+  <ul>
+    <li>Contract and withdrawal records, and payment and delivery records, each for 5 years. Relevant fields include product, order or transaction reference, date, amount, delivery and cancellation details.</li>
+    <li>Consumer complaint and dispute records for 3 years, including contact details, complaint, necessary transaction reference and resolution.</li>
+    <li>Display and advertising records for 6 months, including content and posting period.</li>
+  </ul>
+  <p>When a retention period ends or a purpose is fulfilled, we separate records required by law and dispose of the rest without delay. Confirmation and scheduled jobs remove active server data as described in sections 5–6. Electronic files are irreversibly erased and any paper copies are shredded. The same rules apply when legal retention expires.</p>
+  <p>Even after active data is removed, Cloudflare’s SQLite recovery feature can restore a point in the past 30 days. This is separate from connection log retention. Recovery copies are for disaster recovery only. On restoration, expired and deleted records are excluded and erased before reuse. See section 6-2 for Gmail Trash and backups.</p>
+</section>
+
+<section id="changes">
   <h2>8. Changes to this policy</h2>
-  <p>We post changes and their effective dates on this page.</p>
+  <p>We post changes and their effective date here. You can open this policy from the app’s settings. This revision explains feature limits based on store age checks and parental approval, the birth year check for live matches and device transfers, disclosure to opponents abroad, live match consent and how we handle reports. It also explains how we exclude the check result and consent from in-app transfers and clear those records when the app detects a backup restore. If the law requires separate notice or fresh consent, that step must come before the change takes effect.</p>
 </section>
 </main>
 <footer>Operator: Copybara Coding · copybaracoding</footer>
