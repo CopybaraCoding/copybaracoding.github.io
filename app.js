@@ -9,13 +9,18 @@ const iconOf=s=>s.icon||(icons[s.id]?'img/services/'+icons[s.id]:'');
 // video may be a YouTube URL (watch, youtu.be, shorts, embed) or a bare id
 const ytId=v=>{v=String(v||'');const m=v.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(v)?v:''};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let lang;try{lang=localStorage.getItem('copybara-language')}catch(e){}
-if(!words[lang])lang=/^ko/i.test(navigator.language)?'ko':/^ja/i.test(navigator.language)?'ja':'en';
+const params=new URLSearchParams(location.search);
+const isSupportedLanguage=l=>Object.prototype.hasOwnProperty.call(words,l);
+let lang=params.get('lang');
+if(!isSupportedLanguage(lang)){
+  try{lang=localStorage.getItem('copybara-language')}catch(e){}
+  if(!isSupportedLanguage(lang))lang=/^ko/i.test(navigator.language)?'ko':/^ja/i.test(navigator.language)?'ja':'en';
+}
 const STORE_CC=['kr','us','ca','au','nz','sg','my','ph'];
 // Apple links without a country open the US store on PC browsers; pick the visitor's launch country (browser region, else KR for Korean)
 function iosLink(u){if(!/^https:\/\/apps\.apple\.com\/app\//.test(u||''))return u;let cc='';for(const l of (navigator.languages||[navigator.language||''])){const m=/-([a-z]{2})$/i.exec(l);if(m&&STORE_CC.includes(m[1].toLowerCase())){cc=m[1].toLowerCase();break}}if(!cc)cc=lang==='ko'?'kr':'';return cc?u.replace('apps.apple.com/app/',`apps.apple.com/${cc}/app/`):u}
 const ua=navigator.userAgent,android=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),mobile=android||ios;
-const id=new URLSearchParams(location.search).get('id');let data;
+const id=params.get('id');let data;
 const pick=v=>v&&typeof v==='object'&&!Array.isArray(v)?(v[lang]||v.en||v.ko||''):v||'';
 const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8L15 12 4 2.6zm12.3 10.5L6 22l12.5-7.1-2.2-1.8zm3.4-3L6 2l10.3 8.9 3.4-2c1-.5 1.7.6 1.7 1.1s-.7 1.6-1.7 2.1l-2.1 1.2-1.3-1.3 3.4-1.9z"/></svg>';
 const appleIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 12.7c0-2 1.6-3 1.7-3.1-.9-1.3-2.4-1.5-2.9-1.5-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .7 1 1.5 2.1 2.6 2.1 1 0 1.5-.6 2.8-.6s1.7.6 2.8.6c1.1 0 1.8-1 2.5-2 .8-1.2 1.2-2.3 1.2-2.4-.1 0-2.1-.8-2.1-3.3zM14.5 6.7c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2-.5 2.7-1.3z"/></svg>';
@@ -41,5 +46,12 @@ function render(){const w=words[lang],s=data.services.find(x=>x.id===id),app=doc
     // phone-only bar that follows the scroll, with the store button for this device
     bar=mobile&&(s.android||s.ios||s.web)?`<div class="sticky-bar">${icon}<strong>${esc(s.name[lang])}</strong>${s.web&&!s.android&&!s.ios?store(w.web,s.web,webIcon,true):ios?store('App Store',iosLink(s.ios),appleIcon,true):store('Google Play',s.android,playIcon,true)}</div>`:'';
   app.innerHTML=`<header class="top wrap"><a class="back" href="./">← ${w.back}</a><nav class="langs" aria-label="Language">${['ko','en','ja'].map(l=>`<button data-lang="${l}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join('')}</nav></header><main class="detail wide"><div class="color-hero" style="--app-color:${esc(s.color||'#e3ddd2')}"><div class="inner">${download}</div></div><div class="content-cards">${video}${description}</div><div class="lower">${other}<footer><a href="./#support">${w.contact}</a>${pol}<span>© Copybara Coding</span>${s.ios||s.android?`<small class="legal">${w.legal}</small>`:''}</footer></div></main>${bar}`;
-  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('copybara-language',lang)}catch(e){}render()})}
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
+    lang=b.dataset.lang;try{localStorage.setItem('copybara-language',lang)}catch(e){}
+    if(params.has('lang')){
+      params.set('lang',lang);
+      history.replaceState(null,'',`${location.pathname}?${params}${location.hash}`);
+    }
+    render();
+  })}
 fetch('copybara-services.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{data=d;render()}).catch(()=>{document.querySelector('#app').textContent=words[lang].error});
