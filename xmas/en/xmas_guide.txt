@@ -1,0 +1,359 @@
+﻿Below is how the capybara siblings' Christmas video was made. I want to make a similar short video on my own computer.
+First, ask me just these four things, briefly and all at once. 1) Windows or Mac 2) my graphics card and its memory, my computer's memory, and how much storage is free 3) whether I want to move just one picture or finish a whole video 4) whether I want free pictures and voices, or I'm fine with paid tools too
+After you hear my answers, guide me one step at a time in plain words. If I get stuck, stop there and work it out with me. Bring out the scene prompts only when I ask for them.
+Ask me before installing programs, downloading big files or doing anything that costs money, and check versions, prices and licenses again on the official pages.
+
+========== How it was made ==========
+
+How we made our animated Christmas Short
+
+# $0 to make our pictures move, all on our own PC
+
+We did pay for the images, voices and AI assistant. Our graphics card is an RTX 5090.
+
+[Video: Kappi and his little sister Berry riding down a hill on a sled https://copybaracoding.github.io/xmas/img/sled.mp4]
+
+1 picture → 4-second video (took 96 seconds)
+
+## Will my PC work?
+
+- 32GB (5090): 14B. We did it
+
+- 24GB (4090D): 14B at 640x640, official note (https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_14B_i2v.json)
+
+- 12-16GB: Start with the 5B. Not sure about the 14B
+
+- 8GB: 5B. ComfyUI's guide says it should fit
+
+The numbers are graphics memory (VRAM). On a Mac, start with the 5B. Not sure about your specs? Copy this and ask your AI.
+
+A solo developer made this video to share the games they built. Put in one picture and you get a video of about 5 seconds. We share the exact prompts and the real times for both part 1 ("Apps for sale!") and part 2 (the $0 answer). No comment or sign-up needed.
+
+## Two ways to have an AI help you
+
+### 1. Paste it into a chat AI
+
+Paste it into ChatGPT, Claude or whichever AI you already use, and follow its instructions. You do the installing and clicking. We haven't tested whether a free plan gets you all the way. A usage limit may stop you partway. Give it a go and tell us! If it says the text is too long, upload the text file (xmas_guide.txt) (https://copybaracoding.github.io/xmas/en/xmas_guide.txt).
+
+### 2. Give it to an AI that works on your computer
+
+Tools like Claude Code can create files and run programs for you. Claude Code is not in the free plan. It starts with Pro at $20 a month.
+
+We used Claude Code on the $100-a-month plan (Max). We haven't tested whether the $20 Pro plan gets you all the way. A usage limit may stop you partway. Give it a go and tell us!
+
+Tax not included. Checked on the official pricing page (https://claude.com/pricing) on 2026-12-22. Prices can change, so look again before you pay.
+
+## Who did what
+
+What | Who / with what | The work
+
+Story, decisions, checking | A solo developer | Set the story and tone, watched it, and pointed out what to fix
+
+Storyboard, instructions, editing code, checking | Claude Code | Writing prompts, running ComfyUI, and building captions, snow, music and editing in Python
+
+Pictures | Image generation inside Codex | Scene pictures, plus start and end pictures
+
+Motion | ComfyUI + Wan 2.2 | On our own PC. Video AI cost: $0
+
+Voices | ElevenLabs | AI voices on a paid subscription
+
+Editing | Python(Pillow, NumPy) + FFmpeg | Joining clips, captions, falling snow, music-box carols
+
+## What was free and what wasn't
+
+The $0 only covers the AI that turned pictures into video.
+
+Item | Us | To do it for $0
+
+Motion (Wan 2.2, ComfyUI) | Free | Runs on your own PC. You still need a graphics card and electricity
+
+Editing (Python, FFmpeg) | Free | A free editing app works too
+
+Music | Free | Public-domain carols (Silent Night, Jingle Bells) played by our own code
+
+Pictures (Codex) | Subscription | Use pictures you already have, your own drawings, or photos
+
+Voices (ElevenLabs) | Subscription | See "Voices for $0" below. Recording your own voice is great too
+
+AI assistant (Claude Code) | Subscription | Not required. "Do it yourself" below works with ComfyUI alone
+
+### If you want free pictures and editing too
+
+- Bring your own: Use your own drawings or photos, cropped to vertical. That's the only image you need for a single-image workflow. You'll add a prompt too.
+
+- Generate images with AI: Make one front-facing reference picture first, and attach it every time you ask for a new scene. That helps keep the face consistent. The reference picture does not go into ComfyUI.
+
+- Editing: In a free editing app, join the clips in order, then add captions, voices and music, in that order. Turn the music down while someone talks.
+
+- Export: Save it as vertical 1080x1920 and watch it once to the end on your phone.
+
+## The steps at a glance
+
+- Story and scene list
+One action per scene. 3 to 6 seconds each.
+
+- Scene pictures
+Vertical, 1080x1920. Don't draw the falling snow.
+
+- Make the pictures move
+Put the picture and prompt into ComfyUI and run it. Most scenes took us about 1.5 to 3 minutes each on an RTX 5090.
+
+- Voices
+Record each line separately, then check the pronunciation with speech-to-text.
+
+- Editing
+Add captions, falling snow, music and sound effects, then join it all.
+
+- Zoom in and check
+Look closely at faces, hands, feet and where props touch. Redo only the scenes that look wrong.
+
+[Picture: One picture of the sled https://copybaracoding.github.io/xmas/img/sled.jpg]
+
+In: 1 picture
+
+[Video: The picture, now moving https://copybaracoding.github.io/xmas/img/sled.mp4]
+
+Out: we set the length to 65 frames for this scene, which gave us a 4-second clip (took 96 seconds)
+
+## Do it yourself
+
+You can do this with ComfyUI alone, without Claude. Pick your computer.
+
+[Mac] We have not tested this on a Mac. In someone else's test on an M1 Max with 64GB (https://lilting.ch/en/articles/ltx2-wan22-mac-local-video-gen), the fp8 files below gave errors, and after switching the 14B model to the GGUF format, a video of about 2 seconds took 82 minutes 45 seconds. On a Mac, start with the lighter 5B model.
+
+- Install ComfyUI
+[Windows] Download the Windows installer (.exe) from comfy.org/download (https://comfy.org/download) and run it. Windows 10 or later. An NVIDIA or AMD graphics card is recommended.
+
+[Mac] Download the macOS (Apple Silicon) file (.dmg) from comfy.org/download (https://comfy.org/download) and move the app to Applications. M1 or later, macOS 13 or later. If macOS blocks it, check that you downloaded it from the official site, then go to System Settings → Privacy & Security → Open Anyway.
+
+- Download the model files
+Get either the 14B set or the 5B set, not both. Put the files in their folders inside ComfyUI. When the link opens, press download on that page.
+
+### For the 14B (what we used, about 38GB in total)
+
+File (.safetensors) | Size | Folder inside ComfyUI
+
+wan2.2_i2v_high_noise_14B_fp8_scaled (https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors) | 14.29GB | models/diffusion_models
+
+wan2.2_i2v_low_noise_14B_fp8_scaled (https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors) | 14.29GB | models/diffusion_models
+
+umt5_xxl_fp8_e4m3fn_scaled (https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/blob/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors) | 6.74GB | models/text_encoders
+
+wan_2.1_vae (https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/vae/wan_2.1_vae.safetensors) | 0.25GB | models/vae
+
+4-step LoRA high (https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors) · low (https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors) | 1.23GB × 2 | models/loras
+
+The 4-step LoRA cuts the work down to 4 steps, so it runs faster. Don't use it with the 5B.
+
+### For the 5B (the lighter one, about 18GB in total)
+
+File (.safetensors) | Size | Folder inside ComfyUI
+
+wan2.2_ti2v_5B_fp16 (https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors) | 10.00GB | models/diffusion_models
+
+wan2.2_vae (https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/vae/wan2.2_vae.safetensors) | 1.41GB | models/vae
+
+umt5_xxl_fp8_e4m3fn_scaled (https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/blob/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors) | 6.74GB | models/text_encoders
+
+These three are enough. We haven't tried the 5B ourselves.
+
+If a model doesn't show up in the list, press R in ComfyUI to refresh.
+
+[Mac] The ComfyUI team says macOS does not support fp8 (e4m3fn) files (https://github.com/Comfy-Org/workflow_templates/issues/754). There's also a different version of the text model, umt5_xxl_fp16 (https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/blob/main/split_files/text_encoders/umt5_xxl_fp16.safetensors) (11.37GB). We haven't tried it on a Mac.
+
+- Open the workflow
+Download our workflow and drop it onto the ComfyUI screen: for 1 picture (https://copybaracoding.github.io/xmas/wan22_xmas_1image.json) · for start and end pictures (https://copybaracoding.github.io/xmas/wan22_xmas_first_last.json). They are for the 14B, and the 4-step LoRA and the values below are already set. We ran both files on an RTX 5090.
+
+### What to change if you use ComfyUI's official templates
+
+With our workflow files you can skip this for the 14B.
+
+- Wan 2.2 14B Image to Video (1 picture): turn on enable_turbo_mode to run with 4 steps and CFG 1. The length box (duration) is in seconds, so leave it at 5. Do not type 81 there. Change the size from 640x640 to 720x1280.
+
+- Wan 2.2 14B First-Last Frame to Video (start and end pictures): there are two groups. Select the whole 4-step LoRA group, which is off, and press Ctrl + B to turn it on. Then select the whole default group, which is on, and press Ctrl + B to turn it off. Put the pictures, the prompt and the size 720x1280 in the group you turned on.
+
+- Wan 2.2 5B Video Generation (the lighter one): the picture box (Load Image) is off. Select it and press Ctrl + B to turn it on.
+
+On a Mac, use Cmd instead of Ctrl.
+
+- Add your picture and prompt
+Put a vertical picture in Load Image and one of the prompts below in the text box. English works well.
+
+- Set the values
+14B (values in our workflow files): size 720x1280, length 81 frames (16 frames per second, so about 5 seconds), 4 steps (first 2 + last 2), CFG 1, euler / simple, shift 5. If you change the length, use a multiple of 4, plus 1. The official template's duration is in seconds, so don't type 81 there.
+
+5B (official template values, we haven't tried it): for vertical video, change the size to 704x1280. 24 frames per second, length 121 frames (about 5 seconds), 20 steps, CFG 5, uni_pc / simple, shift 8. The 4-step LoRA above is for the 14B, so don't use it with the 5B.
+
+- Run it
+Press Run or [Windows] Ctrl + Enter [Mac] Cmd + Enter. Save the video when it's done. Don't like it? Change only the seed, the number that controls randomness, and run it again. If you get an out-of-memory error, make the size or length smaller.
+
+Add-on nodes made by other people (custom nodes) are programs that run on your computer. You don't need any for this, so if you do get one, check who made it.
+
+[Picture: The real ComfyUI screen while making the laptop scene https://copybaracoding.github.io/xmas/img/comfyui.jpg]
+
+A real screenshot from making the laptop scene in part 2.
+
+## The prompts we used
+
+Exactly what we typed in. Just swap in your own characters and places.
+
+Make one picture move
+
+The sled scene. Say both what should move and what should stay still.
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The two capybaras ride the wooden sled gliding down the snowy hill toward the viewer, snow powder spraying from the runners, the red scarf fluttering behind them. The orange capybara waves his paw. They laugh with joy. The big tree behind them twinkles. Smooth steady camera, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+Start picture → end picture
+
+The scene where Kappi gives away the scarf. Give the AI the first and last pictures and it creates the frames in between. This worked well when an object moves from one place to another.
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. Dark cold night. The honey colored capybara shivers and speaks sadly with small mouth movements. The orange capybara looks at her, takes off his own red knitted scarf with his paws and gently wraps it around her neck over her green scarf. She looks touched. His own neck is now bare. There is only one red scarf and it moves from him to her. Both stay seated on the sled. Slow, tender movement. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+[Picture: Start picture: Kappi wearing the red scarf https://copybaracoding.github.io/xmas/img/scarf_start.jpg]
+
+Start picture
+
+[Picture: End picture: Berry wearing the red scarf https://copybaracoding.github.io/xmas/img/scarf_end.jpg]
+
+End picture
+
+Make a scene picture
+
+The scene description we gave Codex for the laptop scene, translated from Korean. We also gave it the finished character picture so the faces would match.
+
+A snowy open space at night, in front of a big Christmas tree with every light on. Kappi (left) and his little sister Berry (right) sit side by side on a wooden sled. An open laptop sits on a low wooden box in front of them, with its back facing the viewer (the screen content is not visible). The glow from the screen softly lights both faces. Kappi smiles confidently, and Berry looks at him with a curious face. The laptop does not cover either face.
+- Vertical 9:16, 1080x1920. Keep the bottom 25% as plain snow for captions. The star on the tree is not cut off at the top.
+- Kappi: orange-brown, one tangerine on the head (one green leaf), red scarf. Berry: light honey color, exactly one strawberry on the head, green scarf. No flowers.
+- The strawberry and tangerine rest naturally on the heads. The top line of each head is round and unbroken, with no dent, dark shading, pressed-fur marks or radiating fur where they touch. The contact shadow is very light and narrow.
+- No logo, text or sticker on the laptop. No text, trademark or watermark anywhere. Do not draw falling snowflakes (we add them in editing). No people, no other animals.
+
+### The 12 scene prompts (join shared start + scene text + shared end to get exactly what we used)
+For each scene, join the three parts below with one space between them. Where a scene says to use it as is, leave out the shared end.
+Shared start: Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow.
+Shared end: Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+1. Apps for sale! (1 picture): The two capybaras sit on the sled and call out to customers like cheerful street sellers, opening and closing their mouths. The orange capybara waves his raised paw left and right. The honey colored capybara calls with a paw beside her mouth and sways gently. They blink.
+2. Customers just walk by (1 picture): The orange capybara on the sled holds out a yellow app tile and calls out hopefully, moving his mouth, the tile stays flat and still in his paw. The fox in the top hat shakes his head, waves his hand no and keeps walking to the left until he leaves the picture. The raccoon in the yellow hat walks away to the right with natural steps and leaves the picture. The honey colored capybara lowers her head sadly. The two capybaras stay seated on the sled.
+3. Giving away the scarf (start and end, 2 pictures): Dark cold night. The honey colored capybara shivers and speaks sadly with small mouth movements. The orange capybara looks at her, takes off his own red knitted scarf with his paws and gently wraps it around her neck over her green scarf. She looks touched. His own neck is now bare. There is only one red scarf and it moves from him to her. Both stay seated on the sled. Slow, tender movement.
+4. The little lamb pulls Grandma over (2 pictures): The little lamb in the blue coat turns around, grabs the grandmother sheep's hand and runs back toward the capybaras, happily pulling her along. The grandmother is surprised and follows with quick little steps. The two seated capybaras turn their heads and look at them in surprise, blinking.
+5. "It's free to download!" (1 picture): Close-up of two seated capybaras. The orange capybara smiles and talks warmly to someone on the left, his mouth opening and closing, and nods. The honey colored capybara beside him looks hopeful, blinks and smiles.
+6. First customer, first light (2 pictures): The little lamb happily reaches the basket and takes one yellow app tile, then hugs it against its chest and laughs with closed eyes. The grandmother sheep smiles. Then one warm light bulb turns on in the dark tree, and both capybaras look up at it in wonder with open mouths. The two capybaras stay seated on the sled.
+7. The rabbit and the penguins (2 pictures): The white rabbit in the purple coat hops closer from the left and happily takes one yellow app tile from the paws of the orange capybara. The small tiles in the basket stay completely still and nothing pops out of the basket. Two little penguins in knitted hats waddle in from the right and raise their flippers. More and more warm lights turn on in the tree one after another. The honey colored capybara welcomes the penguins with open arms. The capybaras stay seated on the sled.
+8. The fox and the raccoon come back (2 pictures): The fox in the top hat comes closer from the left and the raccoon in the yellow hat comes closer from the right, both shy and sorry, bowing their heads with paws together. The crowd of animals stays in place, brightly lit the whole time, smiling and swaying gently; nobody else enters. The honey colored capybara speaks excitedly. Constant lighting. The capybaras stay seated on the sled.
+9. We sold out! (2 pictures): The last app tile leaves the basket, then the star on top of the tree and all the lights flash on brightly. The two capybaras cheer with open mouths and hug each other, sharing the red scarf around both necks. All the animals cheer, laugh and clap.
+10. Merry Christmas (1 picture) (use as is, without the shared end): The two capybaras ride the wooden sled gliding down the snowy hill toward the viewer, snow powder spraying from the runners, the red scarf fluttering behind them. The orange capybara waves his paw. They laugh with joy. The big tree behind them twinkles. Smooth steady camera, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+11. "$0!" in front of the laptop (1 picture): Two capybaras sit on the sled behind an open laptop. The honey colored capybara on the right asks a question with a moving mouth, a paw at her cheek, looking at her brother. The orange capybara on the left laughs proudly, puts his paw on his chest and answers. Then the honey colored capybara is astonished, eyes wide and mouth open. The laptop does not move. Constant lighting.
+12. Last goodbye (1 picture): Two capybaras sit on the sled behind an open laptop. The orange capybara on the left talks happily to the viewer with a moving mouth, points one paw down at the laptop and then waves at the viewer. The honey colored capybara on the right nods along, smiling and blinking. The laptop does not move. Constant lighting.
+
+## How long it really took
+
+Only what we have records for. The graphics card is an RTX 5090.
+
+Task | Time
+
+First set of storyboard pictures (9 illustrated scenes, 9 realistic versions to compare, and character pictures. Includes time spent on fixes) | 33 min
+
+Fixing pictures, start and end pictures (two batches at once) | 16 min
+
+Motion for 12 scenes | About 28 min (includes 1 redo, leaves out 1 redo with no record)
+
+From the first storyboard to the first finished video | About 1 hour 35 min (working together with Claude Code)
+
+Voices | No time record · about 3,000 credits for all saved recordings
+
+Each scene took 72 to 198 seconds and is 4 to 6 seconds long. The table for each scene is on the web page.
+
+## How we picked the resolution
+
+480p was fast at 37 seconds, but the moment of handing something over looked wrong. 720p took about 2 minutes and came out fine. So we made it at 720x1280 and enlarged it to 1080x1920 in editing.
+
+We compared each only once per scene on an RTX 5090.
+
+We didn't use AI video for the "Shh!" and "Bonk!" moments. We switched between a few pictures in the edit.
+
+Give your graphics card a break too. Run one job at a time. If it stays above 85°C (185°F), let it cool below 60°C (140°F) before you go on. We chose 85 and 60 ourselves, with room to spare.
+
+## What PC do I need?
+
+What | What we confirmed
+
+Wan 2.2 14B (what we used) | Our PC: runs well at 720x1280 on an RTX 5090 32GB.
+Note in ComfyUI's official template: RTX 4090D 24GB with fp8 + 4-step LoRA at 640x640 used about 83% of graphics memory, and took about 71 seconds from the second run. That is not a 720x1280 run.
+12 to 16GB: we don't know if it fits. We found no official minimum. Start with the 5B.
+
+Wan 2.2 5B (the lighter one) | ComfyUI's guide says it should fit in 8GB. We haven't tested it.
+
+Computer memory (RAM) | We found no official number. More is better. Our PC has 64GB.
+
+Wan's official examples call for at least 80GB of graphics memory for the 14B and 24GB for the 5B. ComfyUI loads it in parts, so it needs less. Checked 2026-12-22.
+
+## What went wrong and how we fixed it
+
+Problem | How we fixed it
+
+Snow in the sky looked like frozen streaks | We removed all falling snow from the pictures and added it in editing.
+
+The strawberry looked like it sank into the head | Writing "sitting pressed into the fur" was the problem. We changed it to "no dent and no pressed marks", and fixed the outline of the head with code in scenes we had already made.
+
+Apps kept popping out of the basket | We added "the small tiles stay still and nothing pops out", changed the seed, and ran it again.
+
+Animals in the back suddenly went dark | We added "stays bright, lighting does not change" and ran it again.
+
+String lights kept turning on and off | In editing, we overlaid the sky from the moment they turned on, so they stay lit.
+
+App icons came out blurry | We drew the apps you see up close facing forward, and drew them big. The apps in the basket are games we made, such as My Animal Farm.
+
+[Picture: The strawberry spot before and after the fix https://copybaracoding.github.io/xmas/img/strawberry_en.jpg]
+
+## Voices for $0
+
+We used ElevenLabs. We have not tried the free tools yet. We plan to next time. VoiceStudio's default voice model is non-commercial, so it isn't suitable for a promotional video.
+
+### Free voice tools and licenses in detail
+
+We only checked the official pages on 2026-12-22.
+
+Tool | Where it runs | License
+
+VoiceStudio (https://github.com/debpalash/VoiceStudio) | Windows 10/11, Apple Silicon Mac (macOS 13.3 or later) | The app is open source at no cost (AGPL-3.0). Its default voice model, OmniVoice, is non-commercial (CC-BY-NC)
+
+Qwen3-TTS (https://github.com/QwenLM/Qwen3-TTS) | Official examples use NVIDIA | Apache-2.0. Supports 10 languages, with built-in English voices called Ryan and Aiden
+
+MeloTTS English (https://huggingface.co/myshell-ai/MeloTTS-English-v2) | Runs with Python | MIT. Says it is free for commercial use too
+
+OpenVoice V2 (https://github.com/myshell-ai/OpenVoice) | Runs with Python. Supports English | MIT. Says it is free for commercial use too
+
+### It costs nothing, so can I use it in ads?
+
+The program and the voice model have separate terms. Take VoiceStudio as an example.
+
+- The app (program) costs nothing, and you may use it commercially under the AGPL-3.0 terms.
+
+- OmniVoice, the voice model it starts with, is non-commercial (CC-BY-NC). Don't use it in ads or in videos that earn money.
+
+- Other models each have their own terms. Check them one by one in the app's Model Manager. On 2026-12-22, the official model list had no model marked as cleared for commercial use yet.
+
+It can be hard to tell exactly what counts as non-commercial. For ads, it's safer to pick a model that says commercial use is allowed.
+
+Sources: VoiceStudio's official page (https://github.com/debpalash/VoiceStudio) · license list by model (https://github.com/debpalash/VoiceStudio/blob/main/docs/licensing/model-inventory.md). This is not legal advice.
+
+If you use ElevenLabs: the cheapest plan that allows commercial use is Starter ($6 a month). Checked on the official pricing page (https://elevenlabs.io/pricing) on 2026-12-22.
+
+Only clone someone's voice with their permission.
+
+## Official links and licenses
+
+Wan 2.2 (https://github.com/Wan-Video/Wan2.2): Apache 2.0. It says they claim no rights over the videos you make. You are responsible for how you use them.
+
+ComfyUI's Wan 2.2 guide (https://docs.comfy.org/tutorials/video/wan/wan2_2) · ComfyUI system requirements (https://docs.comfy.org/installation/system_requirements)
+
+4-step LoRA (lightx2v) (https://huggingface.co/lightx2v/Wan2.2-Lightning): Apache 2.0
+
+Checked on 2026-12-22. Things can change, so look again before you download.
+
+The pictures, movement and voices in the video were made with AI. Apple and App Store are trademarks of Apple Inc. Google Play is a trademark of Google LLC. © Copybara Coding
+
+## The apps in the video (games we made)
+- ReelYouIn (Reel You In): A fishing game where you tilt your phone like a rod. Fish solo in Area 1 for free. Pay once to unlock the full game. App Store https://apps.apple.com/app/id6845603318 · Google Play https://play.google.com/store/apps/details?id=com.copybaracoding.reelyouin
+- My Animal Farm: A game about catching the right food for each animal. Free to download (has ads and in-app purchases). App Store https://apps.apple.com/app/id6839736367 · Google Play https://play.google.com/store/apps/details?id=com.snackbasket.prototype
+- Zooracle: Today's story, told with moving animal cards. Free to download (has ads and in-app purchases). App Store https://apps.apple.com/app/id6840993876 · Google Play https://play.google.com/store/apps/details?id=com.copybaracoding.zooracle
