@@ -1,0 +1,417 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>이 크리스마스 영상, 이렇게 만들었어요 | Copybara Coding</title><meta name="description" content="Wan 2.2와 ComfyUI로 내 컴퓨터에서 만든 크리스마스 애니 숏츠. 쓴 프롬프트, 걸린 시간, 윈도우와 맥 설치 방법."><meta name="theme-color" content="#0a1d38">
+<style>
+:root{font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#191919;background:#eeebe5}*{box-sizing:border-box}body{margin:0;line-height:1.6;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}.wrap{width:min(820px,calc(100% - 32px));margin:auto}a{color:#1c4f94}h1{font-size:clamp(27px,6.4vw,42px);line-height:1.25;letter-spacing:-.04em;margin:6px 0 12px}h2{font-size:23px;letter-spacing:-.03em;margin:0 0 6px}h3{font-size:17px;margin:18px 0 6px}p{margin:0 0 10px}section{margin:0 0 40px;scroll-margin-top:12px}.sub,.note{color:#5b5955;font-size:14px}
+.top{padding:16px 0 6px;font-size:14px;font-weight:800}.top{display:flex;justify-content:space-between}.top a{text-decoration:none;color:inherit}.hero{background:#0a1d38;color:#fff;border-radius:26px;padding:22px;margin:0 0 28px;display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:center}.hero video{width:100%;max-width:270px;justify-self:center;border-radius:18px;display:block}.hero .k{color:#ffd75e;font-weight:800;font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips a{background:#fff;color:#191919;text-decoration:none;font-weight:800;font-size:14px;border-radius:30px;padding:10px 15px}
+.card,.prompt,details,.game{background:#fff;border-radius:20px;padding:16px 18px;margin:0 0 12px}.scroll{overflow-x:auto;background:#fff;border-radius:20px;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{overflow-wrap:break-word;text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid #eeebe5}th{font-size:12.5px;color:#5b5955}tr:last-child td{border:0}.ok{color:#1f6b3a}.pay{color:#8a5a1c}.model{display:block}.model:before{content:"모델: "}.model:empty{display:none}.key{background:#fff1d6;border-radius:16px;padding:13px 16px;margin:12px 0}.warn{background:#fde4df;border-radius:16px;padding:13px 16px;margin:12px 0}
+ol.steps{list-style:none;padding:0;margin:14px 0;counter-reset:s;display:grid;gap:10px}ol.steps>li{counter-increment:s;background:#fff;border-radius:20px;padding:15px 18px 15px 60px;position:relative}ol.steps>li:before{content:counter(s);position:absolute;left:17px;top:15px;width:30px;height:30px;border-radius:50%;background:#f2b45a;display:grid;place-items:center;font-weight:900}ol.steps p:last-child{margin:0}code{background:#f1eee8;border-radius:6px;padding:1px 6px;font-size:.92em}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}button{font:inherit;cursor:pointer}.copy{border:0;border-radius:20px;background:#191919;color:#fff;padding:9px 16px;font-size:14px;font-weight:800;flex:none}pre{white-space:pre-wrap;margin:0;background:#f6f4f0;border-radius:12px;padding:12px 14px;font:14px/1.6 inherit;font-family:inherit}summary{cursor:pointer;font-weight:800;min-height:28px}details .prompt{padding:12px 0 0;border-radius:0}
+.os{display:inline-flex;background:#dcd7cd;border-radius:30px;padding:4px;margin:8px 0}.os button{border:0;background:transparent;border-radius:30px;padding:10px 22px;font-weight:800}.os button[aria-pressed=true]{background:#fff}body[data-os=win] .mac,body[data-os=mac] .win{display:none}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}figure{margin:0}figure img,figure video{width:100%;border-radius:16px;display:block}figcaption{font-size:13px;color:#5b5955;padding:6px 2px}.wide img{border-radius:16px;width:100%;display:block}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.game{display:flex;gap:13px;margin:0}.game img{width:64px;height:64px;border-radius:15px;flex:none}.game p{font-size:14px;margin:2px 0 8px}.btns{display:flex;gap:8px}.btns a{background:#191919;color:#fff;text-decoration:none;border-radius:20px;padding:8px 13px;font-size:13px;font-weight:800}.next{background:#0a1d38;color:#fff;border-radius:24px;padding:22px}.next b{color:#ffd75e}footer{font-size:13px;color:#5b5955;padding:0 0 40px}:focus-visible{outline:3px solid #234e8b;outline-offset:3px}
+.all{background:#fff;color:#191919;border-radius:20px;padding:16px;margin:0 0 14px}.all p{margin:0 0 10px;font-size:15px}.all .note{margin:10px 0 0;font-size:14px}#copyall{width:100%;min-height:56px;border:0;border-radius:18px;background:#ffd75e;color:#191919;font-size:19px;font-weight:900}#guide{width:100%;height:220px;margin-top:10px;font:16px/1.5 inherit;font-family:inherit;border:2px solid #234e8b;border-radius:12px;padding:10px}
+@media(max-width:640px){.hero{grid-template-columns:1fr;padding:20px}.hero video{max-width:220px}th,td{padding:10px 12px}}
+</style></head><body data-os="win"><div class="wrap">
+<div class="top"><a href="https://copybaracoding.github.io/">← Copybara Coding</a></div>
+<header class="hero"><div><div class="k">크리스마스 애니 숏츠 · 만든 방법</div><h1>영상 AI값 0원,<br>내 컴퓨터에서 만들었어요</h1><div class="all"><p>이거 다 읽고 하기 힘들죠? 복사해서 쓰는 AI에 그냥 붙여 넣으세요. AI가 물어보는 것만 답해 주면 돼요. <b>여러분도 한번 해 봐요!</b></p><button id="copyall">전부 복사하기</button><textarea id="guide" readonly hidden aria-label="복사할 글 전체"></textarea><p class="note" id="allmsg" role="status">너무 길다고 하면 <a href="xmas_guide.txt" download>텍스트 파일로 받아서</a> 올려 보세요.</p></div><p>그림 한 장을 넣으면 5초짜리 영상이 나와요. 1편 "앱 사세요~"와 2편 "정답 공개!"에 쓴 프롬프트와 걸린 시간을 그대로 공개해요. 댓글이나 가입은 필요 없어요.</p><nav class="chips"><a href="#do">따라 하기</a><a href="#prompts">프롬프트 복사</a><a href="#time">걸린 시간</a><a href="#voice">목소리도 공짜로</a><a href="#games">영상 속 게임</a></nav></div><video src="img/sled.mp4" poster="img/sled.jpg" autoplay muted loop playsinline aria-label="카삐와 바라가 썰매를 타고 내려오는 장면"></video></header>
+
+<section id="ai"><h2>AI한테 시키는 두 가지 방법</h2><div class="card"><h3 style="margin-top:0">1. 채팅 AI에 붙여 넣기</h3><p>GPT든 클로드든 쓰던 AI에 붙여 넣고 안내를 받아요. 설치와 클릭은 직접 따라 하면 돼요. 무료 요금제는 한 번에 넣는 글 길이나 하루 사용량에 한도가 있을 수 있어요. 너무 길다고 하면 <a href="xmas_guide.txt" target="_blank" rel="noopener">텍스트 파일(xmas_guide.txt)</a>로 올려 보세요.</p></div><div class="card"><h3 style="margin-top:0">2. 컴퓨터에서 직접 일해 주는 AI에 시키기</h3><p>Claude Code 같은 도구예요. 파일을 만들고 프로그램을 돌리는 일까지 대신 해 줘요. Claude Code는 무료 요금제에는 없고 월 $20 Pro부터 쓸 수 있어요.</p></div>
+<p class="key" id="claude-plan">우리는 클로드 <b>월 $100 요금제(Max)</b>로 만들었어요. $20 요금제나 무료로도 아마 될 것 같은데, 우리가 직접 해 보진 않았어요. <b>한번 해 보고 알려 주세요!</b></p>
+<p class="note">세금은 따로예요. 2026-12-22 <a href="https://claude.com/pricing" target="_blank" rel="noopener">공식 요금표</a> 확인. 바뀔 수 있으니 결제 전에 다시 보세요.</p></section>
+
+<section id="who"><h2>누가 뭘 했나</h2><div class="scroll"><table><thead><tr><th>무엇</th><th>누가 / 무엇으로</th><th>한 일</th></tr></thead><tbody><tr><td>이야기, 결정, 확인</td><td>1인 개발자</td><td>줄거리와 말투를 정하고, 보고 고칠 곳을 짚음</td></tr><tr><td>콘티, 작업 지시, 편집 코드, 확인</td><td>Claude Code</td><td>프롬프트 쓰기, ComfyUI 돌리기, 자막·눈·음악·편집을 파이썬 코드로 만들기
+<span class="model"></span>
+</td></tr><tr><td>그림</td><td>Codex 안의 이미지 생성</td><td>장면 그림과 시작·끝 그림</td></tr><tr><td>움직임</td><td>ComfyUI + Wan 2.2</td><td>우리 PC에서 직접. <b>영상 AI값 0원</b></td></tr><tr><td>목소리</td><td>ElevenLabs</td><td>구독해서 쓰는 AI 목소리</td></tr><tr><td>편집</td><td>Python(Pillow, NumPy) + FFmpeg</td><td>영상 잇기, 자막, 내리는 눈, 캐럴 오르골 소리</td></tr></tbody></table></div>
+</section>
+
+<section id="free"><h2>무료인 것과 아닌 것</h2><p class="sub">"0원"은 움직이는 영상을 만드는 AI값 이야기예요.</p><div class="scroll"><table><thead><tr><th>항목</th><th>우리</th><th>공짜로 하려면</th></tr></thead><tbody><tr><td>움직임 (Wan 2.2, ComfyUI)</td><td><b class="ok">무료</b></td><td>내 PC에서 돌림. 그래픽카드와 전기료는 듦</td></tr><tr><td>편집 (Python, FFmpeg)</td><td><b class="ok">무료</b></td><td>무료 편집 앱을 써도 됨</td></tr><tr><td>음악</td><td><b class="ok">무료</b></td><td>저작권이 끝난 캐럴(고요한 밤, 징글벨)을 코드로 직접 연주</td></tr><tr><td>그림 (Codex)</td><td><b class="pay">구독</b></td><td>가지고 있는 그림이나 직접 그린 그림, 사진으로 대신할 수 있음</td></tr><tr><td>목소리 (ElevenLabs)</td><td><b class="pay">구독</b></td><td>아래 "목소리도 공짜로 하려면" 참고. 직접 녹음도 좋음</td></tr><tr><td>작업 도우미 (Claude Code)</td><td><b class="pay">구독</b></td><td>없어도 됨. 아래 "따라 하기"는 ComfyUI만으로 할 수 있음</td></tr></tbody></table></div></section>
+
+<section id="glance"><h2>순서 한눈에</h2><ol class="steps"><li><b>이야기와 장면표</b><p>한 장면에 한 동작만. 장면마다 3~6초.</p></li><li><b>장면 그림</b><p>세로 1080x1920. 내리는 눈은 그리지 않아요.</p></li><li><b>그림을 움직이게</b><p>ComfyUI에 그림과 프롬프트를 넣고 실행. 장면당 약 1분 반~3분.</p></li><li><b>목소리</b><p>대사를 줄마다 따로 녹음하고, 받아쓰기로 발음을 확인해요.</p></li><li><b>편집</b><p>자막, 내리는 눈, 음악, 효과음을 얹고 이어 붙여요.</p></li><li><b>확대해서 확인</b><p>얼굴, 손발, 소품이 닿는 자리를 크게 보고 이상한 장면만 다시 뽑아요.</p></li></ol>
+<div class="pair"><figure><img src="img/sled.jpg" alt="썰매 그림 한 장" loading="lazy"><figcaption>넣은 것: 그림 1장</figcaption></figure><figure><video src="img/sled.mp4" autoplay muted loop playsinline aria-label="그림이 움직이는 결과"></video><figcaption>나온 것: 4초 영상 (96초 걸림)</figcaption></figure></div></section>
+
+<section id="do"><h2>따라 하기</h2><p class="sub">Claude 없이 ComfyUI만으로 할 수 있어요. 내 컴퓨터를 고르세요.</p><div class="os" role="group" aria-label="컴퓨터 고르기"><button data-os="win" aria-pressed="true">윈도우</button><button data-os="mac" aria-pressed="false">맥</button></div>
+<p class="mac warn"><b>맥은 우리가 시험해 보지 않았어요.</b> <a href="https://lilting.ch/en/articles/ltx2-wan22-mac-local-video-gen" target="_blank" rel="noopener">다른 사람의 M1 Max 64GB 시험</a>에서는 아래 fp8 파일이 오류가 났고, 14B를 GGUF 형식으로 바꿔 약 2초 영상에 82분 45초가 걸렸어요. 맥이라면 가벼운 5B부터 해 보세요.</p>
+<ol class="steps"><li><b>ComfyUI 설치</b><p class="win"><a href="https://comfy.org/download" target="_blank" rel="noopener">comfy.org/download</a>에서 Windows 설치 파일(.exe)을 받아 실행해요. 윈도우 10 이상. NVIDIA나 AMD 그래픽카드를 권장해요.</p><p class="mac"><a href="https://comfy.org/download" target="_blank" rel="noopener">comfy.org/download</a>에서 macOS(Apple Silicon) 파일(.dmg)을 받아 응용 프로그램으로 옮겨요. M1 이상, macOS 13 이상. 열리지 않으면 <b>시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기</b>.</p></li>
+<li><b>모델 파일 받기</b><p>아래 파일을 받아 ComfyUI 폴더 안의 정해진 자리에 넣어요. 다 합치면 약 38GB예요.</p><div class="scroll"><table><thead><tr><th>파일 (.safetensors)</th><th>크기</th><th>ComfyUI 안의 폴더</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors" target="_blank" rel="noopener">wan2.2_<wbr>i2v_<wbr>high_<wbr>noise_<wbr>14B_<wbr>fp8_<wbr>scaled</a></td><td>14.29GB</td><td><code>models/<wbr>diffusion_<wbr>models</code></td></tr><tr><td><a href="https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors" target="_blank" rel="noopener">wan2.2_<wbr>i2v_<wbr>low_<wbr>noise_<wbr>14B_<wbr>fp8_<wbr>scaled</a></td><td>14.29GB</td><td><code>models/<wbr>diffusion_<wbr>models</code></td></tr><tr><td><a href="https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/blob/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors" target="_blank" rel="noopener">umt5_<wbr>xxl_<wbr>fp8_<wbr>e4m3fn_<wbr>scaled</a></td><td>6.74GB</td><td><code>models/<wbr>text_<wbr>encoders</code></td></tr><tr><td><a href="https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/vae/wan_2.1_vae.safetensors" target="_blank" rel="noopener">wan_<wbr>2.1_<wbr>vae</a></td><td>0.25GB</td><td><code>models/<wbr>vae</code></td></tr><tr><td><a href="https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors" target="_blank" rel="noopener">4단계 LoRA high</a> · <a href="https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors" target="_blank" rel="noopener">low</a></td><td>1.23GB × 2</td><td><code>models/<wbr>loras</code></td></tr></tbody></table></div><p class="note">4단계 LoRA는 만드는 단계를 4번으로 줄여 빨리 뽑게 해 줘요. 그래픽 메모리가 적으면 14B 대신 <a href="https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors" target="_blank" rel="noopener">5B 모델</a>과 <a href="https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/vae/wan2.2_vae.safetensors" target="_blank" rel="noopener">wan2.2_vae</a>를 써요.</p></li>
+<li><b>작업판 열기</b><p>템플릿에서 <code>Wan 2.2 14B Image to Video</code>(그림 1장) 또는 <code>Wan 2.2 14B First-Last Frame to Video</code>(시작·끝 2장)를 찾아 열어요. 5B는 <code>Wan 2.2 5B Video Generation</code>. <a href="wan22_xmas_workflow.json" target="_blank" rel="noopener">우리가 쓴 작업판 파일</a>을 받아 ComfyUI 화면에 끌어다 놓아도 돼요.</p></li>
+<li><b>그림과 프롬프트 넣기</b><p>Load Image에 세로 그림을, 글 칸에 아래 프롬프트를 넣어요. 영어가 잘 들어요.</p></li>
+<li><b>값 맞추기</b><p>크기 720x1280, 길이 81(16이 1초라 약 5초), 4단계(앞 2 + 뒤 2), CFG 1, euler / simple, shift 5. 길이는 4의 배수 + 1로.</p></li>
+<li><b>실행</b><p>Run을 누르거나 <span class="win"><code>Ctrl + Enter</code></span><span class="mac"><code>Cmd + Enter</code></span>. 끝나면 결과 영상을 저장해요. 마음에 안 들면 seed 숫자만 바꿔 다시 뽑아요.</p></li></ol>
+<div class="wide"><img src="img/comfyui.jpg" alt="ComfyUI에서 노트북 앞 장면을 만드는 실제 화면" loading="lazy"><p class="note">2편에 나오는 노트북 앞 장면을 만들 때 찍은 실제 화면이에요.</p></div></section>
+
+<section id="prompts"><h2>쓴 프롬프트</h2><p class="sub">실제로 넣은 글 그대로예요. 인물과 장소만 바꿔 쓰세요.</p>
+<div class="prompt"><div class="ph"><b>그림 1장을 움직이기</b><button class="copy">복사</button></div><p class=note>썰매 장면. 움직일 것과 그대로 둘 것을 둘 다 적어요.</p><pre>Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The two capybaras ride the wooden sled gliding down the snowy hill toward the viewer, snow powder spraying from the runners, the red scarf fluttering behind them. The orange capybara waves his paw. They laugh with joy. The big tree behind them twinkles. Smooth steady camera, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.</pre></div>
+<div class="prompt"><div class="ph"><b>시작 그림 → 끝 그림</b><button class="copy">복사</button></div><p class=note>목도리를 벗어 주는 장면. 처음과 마지막 그림을 넣으면 그 사이를 AI가 이어 줘요. 물건이 옮겨 가는 장면은 이 방법이 잘 됐어요.</p><pre>Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. Dark cold night. The honey colored capybara shivers and speaks sadly with small mouth movements. The orange capybara looks at her, takes off his own red knitted scarf with his paws and gently wraps it around her neck over her green scarf. She looks touched. His own neck is now bare. There is only one red scarf and it moves from him to her. Both stay seated on the sled. Slow, tender movement. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.</pre></div>
+<div class="pair"><figure><img src="img/scarf_start.jpg" alt="카삐가 빨간 목도리를 두른 시작 그림" loading="lazy"><figcaption>시작 그림</figcaption></figure><figure><img src="img/scarf_end.jpg" alt="바라가 빨간 목도리를 두른 끝 그림" loading="lazy"><figcaption>끝 그림</figcaption></figure></div>
+<div class="prompt"><div class="ph"><b>장면 그림 만들기</b><button class="copy">복사</button></div><p class=note>노트북 장면을 만들 때 Codex에 넣은 글의 장면 설명 부분 그대로예요. 먼저 만든 캐릭터 그림을 같이 넣어 얼굴을 맞췄어요.</p><pre>불이 다 켜진 큰 크리스마스 트리 앞, 눈 덮인 밤 공터. 카삐(왼쪽)와 바라(오른쪽)가 나무 썰매에 나란히 앉아 있다. 둘 앞의 낮은 나무 상자 위에 펼친 노트북이 있고, 노트북은 뒷면이 보는 사람 쪽을 향한다(화면 내용은 안 보인다). 화면 빛이 두 얼굴을 은은하게 비춘다. 카삐는 자신 있게 웃고, 바라는 궁금한 얼굴로 카삐를 본다. 두 얼굴은 노트북에 가리지 않고 다 보인다.
+- 세로 9:16, 1080x1920. 아래 25%는 눈밭만 두어 자막 자리로 비운다. 트리 별이 위에서 잘리지 않는다.
+- 카삐: 주황빛 갈색, 머리 위 귤 한 개(초록 잎 하나), 빨간 목도리. 바라: 밝은 꿀색, 머리 위 딸기 딱 한 개, 초록 목도리. 꽃 없음.
+- 딸기와 귤은 머리 위에 자연스럽게 얹힌다. 머리 윗선은 끊김 없이 둥글고, 닿는 자리에 파인 홈, 진한 그늘, 눌린 털 자국, 방사형 털이 없다. 접촉 그림자는 아주 옅고 좁다.
+- 노트북에 로고, 글자, 스티커가 없다. 그림 어디에도 글자, 상표, 워터마크가 없다. 내리는 눈송이는 그리지 않는다(편집에서 얹는다). 사람, 다른 동물 없음.</pre></div>
+<details><summary>12장면 프롬프트 전부 보기</summary><div class="prompt"><div class="ph"><b>앱 사세요~ (그림 1장)</b><button class="copy">복사</button></div><pre>Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The two capybaras sit on the sled and call out to customers like cheerful street sellers, opening and closing their mouths. The orange capybara waves his raised paw left and right. The honey colored capybara calls with a paw beside her mouth and sways gently. They blink. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.</pre></div><div class="prompt"><div class="ph"><b>손님이 그냥 지나감 (그림 1장)</b><button class="copy">복사</button></div><pre>Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The orange capybara on the sled holds out a yellow app tile and calls out hopefully, moving his mouth, the tile stays flat and still in his paw. The fox in the top hat shakes his head, waves his hand no and keeps walking to the left until he leaves the picture. The raccoon in the yellow hat walks away to the right with natural steps and leaves the picture. The honey colored capybara lowers her head sadly. The two capybaras stay seated on the sled. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.</pre></div><div class="prompt"><div class="ph"><b>목도리를 벗어 줌 (시작·끝 2장)</b><button class="copy">복사</button></div><pre>Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. Dark cold night. The honey colored capybara shivers and speaks sadly with small mouth movements. The orange capybara looks at her, takes off his own red knitted scarf with his paws and gently wraps it around her neck over her green scarf. She looks touched. His own neck is now bare. There is only one red scarf and it moves from him to her. Both stay seated on the sled. Slow, tender movement. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.</pre></div><div class="prompt"><div class="ph"><b>꼬마 양이 할머니를 끌고 옴 (2장)</b><button class="copy">복사</button></div><pre>Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The little lamb in the blue coat turns around, grabs the grandmother sheep&#x27;s hand and runs back toward the capybaras, happily pulling her along. The grandmother is surprised and follows with quick little steps. The two seated capybaras turn their heads and look at them in surprise, blinking. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.</pre></div><div class="prompt"><div class="ph"><b>"받는 건 무료예요!" (1장)</b><button class="copy">복사</button></div><pre>Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. Close-up of two seated capybaras. The orange capybara smiles and talks warmly to someone on the left, his mouth opening and closing, and nods. The honey colored capybara beside him looks hopeful, blinks and smiles. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.</pre></div><div class="prompt"><div class="ph"><b>첫 손님, 첫 불 (2장)</b><button class="copy">복사</button></div><pre>Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The little lamb happily reaches the basket and takes one yellow app tile, then hugs it against its chest and laughs with closed eyes. The grandmother sheep smiles. Then one warm light bulb turns on in the dark tree, and both capybaras look up at it in wonder with open mouths. The two capybaras stay seated on the sled. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.</pre></div><div class="prompt"><div class="ph"><b>토끼와 펭귄 (2장)</b><button class="copy">복사</button></div><pre>Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The white rabbit in the purple coat hops closer from the left and happily takes one yellow app tile from the paws of the orange capybara. The small tiles in the basket stay completely still and nothing pops out of the basket. Two little penguins in knitted hats waddle in from the right and raise their flippers. More and more warm lights turn on in the tree one after another. The honey colored capybara welcomes the penguins with open arms. The capybaras stay seated on the sled. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.</pre></div><div class="prompt"><div class="ph"><b>여우와 너구리가 돌아옴 (2장)</b><button class="copy">복사</button></div><pre>Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The fox in the top hat comes closer from the left and the raccoon in the yellow hat comes closer from the right, both shy and sorry, bowing their heads with paws together. The crowd of animals stays in place, brightly lit the whole time, smiling and swaying gently; nobody else enters. The honey colored capybara speaks excitedly. Constant lighting. The capybaras stay seated on the sled. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.</pre></div><div class="prompt"><div class="ph"><b>다 팔았다! (2장)</b><button class="copy">복사</button></div><pre>Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The last app tile leaves the basket, then the star on top of the tree and all the lights flash on brightly. The two capybaras cheer with open mouths and hug each other, sharing the red scarf around both necks. All the animals cheer, laugh and clap. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.</pre></div><div class="prompt"><div class="ph"><b>메리 크리스마스 (1장)</b><button class="copy">복사</button></div><pre>Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The two capybaras ride the wooden sled gliding down the snowy hill toward the viewer, snow powder spraying from the runners, the red scarf fluttering behind them. The orange capybara waves his paw. They laugh with joy. The big tree behind them twinkles. Smooth steady camera, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.</pre></div><div class="prompt"><div class="ph"><b>"0원!" 노트북 앞 (1장)</b><button class="copy">복사</button></div><pre>Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. Two capybaras sit on the sled behind an open laptop. The honey colored capybara on the right asks a question with a moving mouth, a paw at her cheek, looking at her brother. The orange capybara on the left laughs proudly, puts his paw on his chest and answers. Then the honey colored capybara is astonished, eyes wide and mouth open. The laptop does not move. Constant lighting. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.</pre></div><div class="prompt"><div class="ph"><b>마지막 인사 (1장)</b><button class="copy">복사</button></div><pre>Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. Two capybaras sit on the sled behind an open laptop. The orange capybara on the left talks happily to the viewer with a moving mouth, points one paw down at the laptop and then waves at the viewer. The honey colored capybara on the right nods along, smiling and blinking. The laptop does not move. Constant lighting. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.</pre></div></details></section>
+
+<section id="time"><h2>진짜 걸린 시간</h2><p class="sub">기록이 남은 것만 적었어요. 그래픽카드는 RTX 5090이에요.</p><div class="scroll"><table><thead><tr><th>일</th><th>시간</th></tr></thead><tbody><tr><td>장면 그림 첫 세트 (애니 9장 + 실사 9장 + 캐릭터)</td><td>33분</td></tr><tr><td>그림 고치기, 시작·끝 그림 (두 묶음 동시에)</td><td>16분</td></tr><tr><td>움직임 12장면</td><td>약 28분 (다시 뽑은 1번 포함, 기록 안 된 1번 제외)</td></tr><tr><td>처음 콘티부터 첫 완성본까지</td><td>약 1시간 35분 (Claude Code가 같이 작업)</td></tr><tr><td>목소리</td><td>시간 기록 없음 · 저장된 녹음 전부 합쳐 약 3,000 크레딧</td></tr></tbody></table></div>
+<details><summary>장면마다 걸린 시간 보기</summary><div class="scroll"><table><thead><tr><th>장면</th><th>길이</th><th>우리 PC에서 걸린 시간</th></tr></thead><tbody><tr><td>앱 사세요~ (그림 1장)</td><td>5초 영상</td><td>198초</td></tr><tr><td>손님이 그냥 지나감 (그림 1장)</td><td>5초 영상</td><td>134초</td></tr><tr><td>목도리를 벗어 줌 (시작·끝 2장)</td><td>6초 영상</td><td>150초</td></tr><tr><td>꼬마 양이 할머니를 끌고 옴 (2장)</td><td>4초 영상</td><td>88초</td></tr><tr><td>"받는 건 무료예요!" (1장)</td><td>4초 영상</td><td>72초</td></tr><tr><td>첫 손님, 첫 불 (2장)</td><td>5초 영상</td><td>126초</td></tr><tr><td>토끼와 펭귄 (2장)</td><td>5초 영상</td><td>124초 + 다시 188초</td></tr><tr><td>여우와 너구리가 돌아옴 (2장)</td><td>5초 영상</td><td>124초 + 다시(기록 없음)</td></tr><tr><td>다 팔았다! (2장)</td><td>4초 영상</td><td>88초</td></tr><tr><td>메리 크리스마스 (1장)</td><td>4초 영상</td><td>96초</td></tr><tr><td>"0원!" 노트북 앞 (1장)</td><td>5초 영상</td><td>173초</td></tr><tr><td>마지막 인사 (1장)</td><td>5초 영상</td><td>134초</td></tr></tbody></table></div></details></section>
+
+<section id="size"><h2>해상도는 이렇게 골랐어요</h2><div class="card"><p><b>480p는 37초로 빨랐지만 물건을 건네는 동작이 망가졌고, 720p는 약 2분이 걸렸지만 멀쩡했어요.</b> 그래서 720x1280으로 뽑고 편집에서 1080x1920으로 키웠어요.</p><p class="note">RTX 5090에서 장면당 한 번씩만 비교한 결과예요.</p><p class="note">"쉿!"과 "툭!" 장면은 AI로 움직이지 않고, 그림 몇 장을 편집에서 번갈아 보여 주며 움직였어요.</p></div><p class="key">그래픽카드도 쉬어야 해요. 한 번에 한 작업만 돌리고, 온도가 85도를 계속 넘으면 60도 아래로 식힌 뒤 이어 가세요. 85도와 60도는 우리가 넉넉하게 정한 기준이에요.</p></section>
+
+<section id="pc"><h2>어떤 PC가 필요해요?</h2><div class="scroll"><table><thead><tr><th>모델</th><th>그래픽 메모리</th></tr></thead><tbody><tr><td>Wan 2.2 14B (우리가 쓴 것)</td><td>RTX 5090(32GB)에서 잘 됨. ComfyUI 안내에는 최소 사양이 없고, 다른 그래픽카드는 우리가 시험하지 않았어요. Wan 공식 실행 코드는 80GB 이상을 말해요(ComfyUI는 나눠 올려서 더 적게 써요).</td></tr><tr><td>Wan 2.2 5B (가벼운 것)</td><td>ComfyUI 안내: 그래픽 메모리 8GB에서도 된다. Wan 공식 실행 코드 기준은 24GB 이상.</td></tr></tbody></table></div></section>
+
+<section id="fix"><h2>잘 안 됐던 것과 해결</h2><div class="scroll"><table><thead><tr><th>문제</th><th>이렇게 고쳤어요</th></tr></thead><tbody><tr><td>하늘의 눈이 멈춘 줄무늬처럼 보임</td><td>그림에서 내리는 눈을 다 지우고, 눈은 편집에서 얹었어요.</td></tr><tr><td>머리 위 딸기 자리가 움푹 파여 보임</td><td>"털에 눌려 앉은"이라고 적은 게 문제였어요. "파인 홈과 눌린 자국 없이"로 바꾸고, 이미 만든 장면은 코드로 머리선을 고쳤어요.</td></tr><tr><td>바구니의 앱이 톡톡 튀어나옴</td><td>"작은 타일은 가만히 있고 아무것도 튀어나오지 않는다"를 넣고 seed를 바꿔 다시 뽑았어요.</td></tr><tr><td>뒤에 있는 동물들이 갑자기 어두워짐</td><td>"계속 밝게, 조명은 그대로"를 넣고 다시 뽑았어요.</td></tr><tr><td>전구 줄이 켜졌다 꺼졌다 함</td><td>켜진 순간의 하늘을 편집에서 겹쳐 계속 켜 두었어요.</td></tr><tr><td>앱 그림이 뭉개짐</td><td>크게 보이는 앱은 정면을 보게 그리고, 크게 그려 넣었어요.</td></tr></tbody></table></div><div class="wide"><img src="img/strawberry.jpg" alt="딸기 자리를 고치기 전과 고친 뒤" loading="lazy"></div></section>
+
+<section id="voice"><h2>목소리도 공짜로 하려면</h2><p class="sub">우리는 ElevenLabs를 썼어요. 아래 무료 도구는 <b>아직 우리가 써 보지 않았어요. 다음에 해 볼 거예요.</b> 2026-12-22에 공식 페이지만 확인했어요.</p><div class="scroll"><table><thead><tr><th>도구</th><th>어디서</th><th>라이선스</th></tr></thead><tbody><tr><td><a href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener">VoiceStudio</a></td><td>윈도우 10/11, 애플 실리콘 맥(macOS 13.3 이상)</td><td>앱은 무료 공개(AGPL-3.0). 기본 목소리 모델 OmniVoice는 <b>비상업용(CC-BY-NC)</b></td></tr><tr><td><a href="https://github.com/QwenLM/Qwen3-TTS" target="_blank" rel="noopener">Qwen3-TTS</a></td><td>공식 예시는 NVIDIA 기준</td><td>Apache-2.0. 한국어 지원, 한국어 여자 목소리 Sohee</td></tr><tr><td><a href="https://huggingface.co/myshell-ai/MeloTTS-Korean" target="_blank" rel="noopener">MeloTTS Korean</a></td><td>파이썬으로 실행</td><td>MIT. 상업용도 무료라고 적혀 있음</td></tr><tr><td><a href="https://github.com/myshell-ai/OpenVoice" target="_blank" rel="noopener">OpenVoice V2</a></td><td>파이썬으로 실행. 한국어 지원</td><td>MIT. 상업용도 무료라고 적혀 있음</td></tr></tbody></table></div><div class="warn"><h3 style="margin-top:0">무료인데 광고에 써도 돼요?</h3><p><b>프로그램과 목소리 모델의 조건이 따로예요.</b> VoiceStudio로 예를 들면 이래요.</p><ul style="margin:0 0 10px;padding-left:20px"><li><b>앱(프로그램)</b>은 무료이고, AGPL-3.0 조건 안에서 상업적으로 써도 돼요.</li><li><b>처음 설정된 목소리 모델 OmniVoice</b>는 비상업용(CC-BY-NC)이에요. 광고나 수익을 내는 영상에는 쓰지 않는 게 맞아요.</li><li><b>다른 모델</b>은 모델마다 조건이 달라요. 앱의 Model Manager에서 하나씩 확인하세요. 2026-12-22에 본 공식 모델 목록에는 "상업 사용 가능"으로 표시된 모델이 아직 없었어요.</li></ul><p>비상업용이 정확히 어디까지인지는 애매할 수 있어요. 광고라면 상업 사용이 된다고 적힌 모델을 고르는 게 안전해요.</p><p class="note">출처: <a href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener">VoiceStudio 공식 설명</a> · <a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/licensing/model-inventory.md" target="_blank" rel="noopener">모델별 라이선스 목록</a>. 법률 조언은 아니에요.</p></div><p class="note">ElevenLabs를 쓴다면: 상업용으로 쓸 수 있는 가장 싼 요금제는 Starter(월 $6)예요. 2026-12-22 <a href="https://elevenlabs.io/pricing" target="_blank" rel="noopener">공식 요금표</a> 확인.</p><p>남의 목소리는 주인 허락을 받고만 복제하세요.</p></section>
+
+<section id="links"><h2>공식 링크와 라이선스</h2><div class="card"><p><a href="https://github.com/Wan-Video/Wan2.2" target="_blank" rel="noopener">Wan 2.2</a>: Apache 2.0. 만든 영상에 권리를 주장하지 않는다고 적혀 있어요. 쓰는 책임은 만든 사람에게 있어요.</p><p><a href="https://docs.comfy.org/tutorials/video/wan/wan2_2" target="_blank" rel="noopener">ComfyUI의 Wan 2.2 안내</a> · <a href="https://docs.comfy.org/installation/system_requirements" target="_blank" rel="noopener">ComfyUI 설치 조건</a></p><p><a href="https://huggingface.co/lightx2v/Wan2.2-Lightning" target="_blank" rel="noopener">4단계 LoRA (lightx2v)</a>: Apache 2.0</p><p class="note">2026-12-22 확인. 바뀔 수 있으니 받기 전에 다시 보세요.</p></div></section>
+
+<section id="games"><h2>영상에서 팔던 그 앱들</h2><p class="sub">받는 건 무료예요. 해 보시고 솔직한 리뷰 부탁해요!</p><div class="games"><div class="game"><img src="https://copybaracoding.github.io/img/icons/reelyouin-512.png" alt="" loading="lazy"><div><b>널 낚는다</b><p>폰을 낚싯대처럼 기울이는 낚시 게임</p><p class="btns"><a href="https://apps.apple.com/app/id6845603318" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.copybaracoding.reelyouin" target="_blank" rel="noopener">Google Play</a></p></div></div><div class="game"><img src="https://copybaracoding.github.io/img/icons/myanimalfarm-512.png" alt="" loading="lazy"><div><b>우리집은 동물농장</b><p>동물마다 다른 먹이를 받아 주는 게임</p><p class="btns"><a href="https://apps.apple.com/app/id6839736367" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.snackbasket.prototype" target="_blank" rel="noopener">Google Play</a></p></div></div><div class="game"><img src="https://copybaracoding.github.io/img/icons/zooracle-512.png" alt="" loading="lazy"><div><b>주라클</b><p>움직이는 동물 카드로 보는 오늘의 이야기</p><p class="btns"><a href="https://apps.apple.com/app/id6840993876" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.copybaracoding.zooracle" target="_blank" rel="noopener">Google Play</a></p></div></div></div></section>
+<section class="next"><b>다음 예고</b><p>다음엔 목소리까지 공짜로 만들어 보고, 다른 영상 모델도 비교해서 알려 드릴게요.</p></section>
+<footer>영상 속 그림과 목소리는 AI로 만들었어요. Apple, App Store는 Apple Inc.의 상표이고 Google Play는 Google LLC의 상표입니다. © Copybara Coding</footer></div>
+<script type="text/plain" id="guidetext">아래는 카피바라 남매 크리스마스 영상을 만든 방법이야. 나도 내 컴퓨터에서 비슷한 영상을 만들고 싶어.
+먼저 내 컴퓨터(윈도우/맥), 그래픽카드와 메모리, 이런 걸 해 본 적이 있는지 물어봐. 그다음 한 번에 한 단계씩 쉬운 말로 도와줘.
+프로그램을 깔거나 돈이 드는 일은 먼저 나에게 물어보고, 버전과 가격은 공식 페이지에서 다시 확인해 줘.
+
+========== 만든 방법 ==========
+
+크리스마스 애니 숏츠 · 만든 방법
+
+# 영상 AI값 0원,
+내 컴퓨터에서 만들었어요
+
+그림 한 장을 넣으면 5초짜리 영상이 나와요. 1편 "앱 사세요~"와 2편 "정답 공개!"에 쓴 프롬프트와 걸린 시간을 그대로 공개해요. 댓글이나 가입은 필요 없어요.
+
+[영상: 카삐와 바라가 썰매를 타고 내려오는 장면 https://copybaracoding.github.io/xmas/img/sled.mp4]
+
+## AI한테 시키는 두 가지 방법
+
+### 1. 채팅 AI에 붙여 넣기
+
+GPT든 클로드든 쓰던 AI에 붙여 넣고 안내를 받아요. 설치와 클릭은 직접 따라 하면 돼요. 무료 요금제는 한 번에 넣는 글 길이나 하루 사용량에 한도가 있을 수 있어요. 너무 길다고 하면 텍스트 파일(xmas_guide.txt) (https://copybaracoding.github.io/xmas/xmas_guide.txt)로 올려 보세요.
+
+### 2. 컴퓨터에서 직접 일해 주는 AI에 시키기
+
+Claude Code 같은 도구예요. 파일을 만들고 프로그램을 돌리는 일까지 대신 해 줘요. Claude Code는 무료 요금제에는 없고 월 $20 Pro부터 쓸 수 있어요.
+
+우리는 클로드 월 $100 요금제(Max)로 만들었어요. $20 요금제나 무료로도 아마 될 것 같은데, 우리가 직접 해 보진 않았어요. 한번 해 보고 알려 주세요!
+
+세금은 따로예요. 2026-12-22 공식 요금표 (https://claude.com/pricing) 확인. 바뀔 수 있으니 결제 전에 다시 보세요.
+
+## 누가 뭘 했나
+
+무엇 | 누가 / 무엇으로 | 한 일
+
+이야기, 결정, 확인 | 1인 개발자 | 줄거리와 말투를 정하고, 보고 고칠 곳을 짚음
+
+콘티, 작업 지시, 편집 코드, 확인 | Claude Code | 프롬프트 쓰기, ComfyUI 돌리기, 자막·눈·음악·편집을 파이썬 코드로 만들기
+
+그림 | Codex 안의 이미지 생성 | 장면 그림과 시작·끝 그림
+
+움직임 | ComfyUI + Wan 2.2 | 우리 PC에서 직접. 영상 AI값 0원
+
+목소리 | ElevenLabs | 구독해서 쓰는 AI 목소리
+
+편집 | Python(Pillow, NumPy) + FFmpeg | 영상 잇기, 자막, 내리는 눈, 캐럴 오르골 소리
+
+## 무료인 것과 아닌 것
+
+"0원"은 움직이는 영상을 만드는 AI값 이야기예요.
+
+항목 | 우리 | 공짜로 하려면
+
+움직임 (Wan 2.2, ComfyUI) | 무료 | 내 PC에서 돌림. 그래픽카드와 전기료는 듦
+
+편집 (Python, FFmpeg) | 무료 | 무료 편집 앱을 써도 됨
+
+음악 | 무료 | 저작권이 끝난 캐럴(고요한 밤, 징글벨)을 코드로 직접 연주
+
+그림 (Codex) | 구독 | 가지고 있는 그림이나 직접 그린 그림, 사진으로 대신할 수 있음
+
+목소리 (ElevenLabs) | 구독 | 아래 "목소리도 공짜로 하려면" 참고. 직접 녹음도 좋음
+
+작업 도우미 (Claude Code) | 구독 | 없어도 됨. 아래 "따라 하기"는 ComfyUI만으로 할 수 있음
+
+## 순서 한눈에
+
+- 이야기와 장면표
+한 장면에 한 동작만. 장면마다 3~6초.
+
+- 장면 그림
+세로 1080x1920. 내리는 눈은 그리지 않아요.
+
+- 그림을 움직이게
+ComfyUI에 그림과 프롬프트를 넣고 실행. 장면당 약 1분 반~3분.
+
+- 목소리
+대사를 줄마다 따로 녹음하고, 받아쓰기로 발음을 확인해요.
+
+- 편집
+자막, 내리는 눈, 음악, 효과음을 얹고 이어 붙여요.
+
+- 확대해서 확인
+얼굴, 손발, 소품이 닿는 자리를 크게 보고 이상한 장면만 다시 뽑아요.
+
+[그림: 썰매 그림 한 장 https://copybaracoding.github.io/xmas/img/sled.jpg]
+
+넣은 것: 그림 1장
+
+[영상: 그림이 움직이는 결과 https://copybaracoding.github.io/xmas/img/sled.mp4]
+
+나온 것: 4초 영상 (96초 걸림)
+
+## 따라 하기
+
+Claude 없이 ComfyUI만으로 할 수 있어요. 내 컴퓨터를 고르세요.
+
+[맥] 맥은 우리가 시험해 보지 않았어요. 다른 사람의 M1 Max 64GB 시험 (https://lilting.ch/en/articles/ltx2-wan22-mac-local-video-gen)에서는 아래 fp8 파일이 오류가 났고, 14B를 GGUF 형식으로 바꿔 약 2초 영상에 82분 45초가 걸렸어요. 맥이라면 가벼운 5B부터 해 보세요.
+
+- ComfyUI 설치
+[윈도우] comfy.org/download (https://comfy.org/download)에서 Windows 설치 파일(.exe)을 받아 실행해요. 윈도우 10 이상. NVIDIA나 AMD 그래픽카드를 권장해요.
+
+[맥] comfy.org/download (https://comfy.org/download)에서 macOS(Apple Silicon) 파일(.dmg)을 받아 응용 프로그램으로 옮겨요. M1 이상, macOS 13 이상. 열리지 않으면 시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기.
+
+- 모델 파일 받기
+아래 파일을 받아 ComfyUI 폴더 안의 정해진 자리에 넣어요. 다 합치면 약 38GB예요.
+
+파일 (.safetensors) | 크기 | ComfyUI 안의 폴더
+
+wan2.2_i2v_high_noise_14B_fp8_scaled (https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors) | 14.29GB | models/diffusion_models
+
+wan2.2_i2v_low_noise_14B_fp8_scaled (https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors) | 14.29GB | models/diffusion_models
+
+umt5_xxl_fp8_e4m3fn_scaled (https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/blob/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors) | 6.74GB | models/text_encoders
+
+wan_2.1_vae (https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/vae/wan_2.1_vae.safetensors) | 0.25GB | models/vae
+
+4단계 LoRA high (https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors) · low (https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors) | 1.23GB × 2 | models/loras
+
+4단계 LoRA는 만드는 단계를 4번으로 줄여 빨리 뽑게 해 줘요. 그래픽 메모리가 적으면 14B 대신 5B 모델 (https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors)과 wan2.2_vae (https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/blob/main/split_files/vae/wan2.2_vae.safetensors)를 써요.
+
+- 작업판 열기
+템플릿에서 Wan 2.2 14B Image to Video(그림 1장) 또는 Wan 2.2 14B First-Last Frame to Video(시작·끝 2장)를 찾아 열어요. 5B는 Wan 2.2 5B Video Generation. 우리가 쓴 작업판 파일 (https://copybaracoding.github.io/xmas/wan22_xmas_workflow.json)을 받아 ComfyUI 화면에 끌어다 놓아도 돼요.
+
+- 그림과 프롬프트 넣기
+Load Image에 세로 그림을, 글 칸에 아래 프롬프트를 넣어요. 영어가 잘 들어요.
+
+- 값 맞추기
+크기 720x1280, 길이 81(16이 1초라 약 5초), 4단계(앞 2 + 뒤 2), CFG 1, euler / simple, shift 5. 길이는 4의 배수 + 1로.
+
+- 실행
+Run을 누르거나 [윈도우] Ctrl + Enter [맥] Cmd + Enter. 끝나면 결과 영상을 저장해요. 마음에 안 들면 seed 숫자만 바꿔 다시 뽑아요.
+
+[그림: ComfyUI에서 노트북 앞 장면을 만드는 실제 화면 https://copybaracoding.github.io/xmas/img/comfyui.jpg]
+
+2편에 나오는 노트북 앞 장면을 만들 때 찍은 실제 화면이에요.
+
+## 쓴 프롬프트
+
+실제로 넣은 글 그대로예요. 인물과 장소만 바꿔 쓰세요.
+
+그림 1장을 움직이기
+
+썰매 장면. 움직일 것과 그대로 둘 것을 둘 다 적어요.
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The two capybaras ride the wooden sled gliding down the snowy hill toward the viewer, snow powder spraying from the runners, the red scarf fluttering behind them. The orange capybara waves his paw. They laugh with joy. The big tree behind them twinkles. Smooth steady camera, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+시작 그림 → 끝 그림
+
+목도리를 벗어 주는 장면. 처음과 마지막 그림을 넣으면 그 사이를 AI가 이어 줘요. 물건이 옮겨 가는 장면은 이 방법이 잘 됐어요.
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. Dark cold night. The honey colored capybara shivers and speaks sadly with small mouth movements. The orange capybara looks at her, takes off his own red knitted scarf with his paws and gently wraps it around her neck over her green scarf. She looks touched. His own neck is now bare. There is only one red scarf and it moves from him to her. Both stay seated on the sled. Slow, tender movement. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+[그림: 카삐가 빨간 목도리를 두른 시작 그림 https://copybaracoding.github.io/xmas/img/scarf_start.jpg]
+
+시작 그림
+
+[그림: 바라가 빨간 목도리를 두른 끝 그림 https://copybaracoding.github.io/xmas/img/scarf_end.jpg]
+
+끝 그림
+
+장면 그림 만들기
+
+노트북 장면을 만들 때 Codex에 넣은 글의 장면 설명 부분 그대로예요. 먼저 만든 캐릭터 그림을 같이 넣어 얼굴을 맞췄어요.
+
+불이 다 켜진 큰 크리스마스 트리 앞, 눈 덮인 밤 공터. 카삐(왼쪽)와 바라(오른쪽)가 나무 썰매에 나란히 앉아 있다. 둘 앞의 낮은 나무 상자 위에 펼친 노트북이 있고, 노트북은 뒷면이 보는 사람 쪽을 향한다(화면 내용은 안 보인다). 화면 빛이 두 얼굴을 은은하게 비춘다. 카삐는 자신 있게 웃고, 바라는 궁금한 얼굴로 카삐를 본다. 두 얼굴은 노트북에 가리지 않고 다 보인다.
+- 세로 9:16, 1080x1920. 아래 25%는 눈밭만 두어 자막 자리로 비운다. 트리 별이 위에서 잘리지 않는다.
+- 카삐: 주황빛 갈색, 머리 위 귤 한 개(초록 잎 하나), 빨간 목도리. 바라: 밝은 꿀색, 머리 위 딸기 딱 한 개, 초록 목도리. 꽃 없음.
+- 딸기와 귤은 머리 위에 자연스럽게 얹힌다. 머리 윗선은 끊김 없이 둥글고, 닿는 자리에 파인 홈, 진한 그늘, 눌린 털 자국, 방사형 털이 없다. 접촉 그림자는 아주 옅고 좁다.
+- 노트북에 로고, 글자, 스티커가 없다. 그림 어디에도 글자, 상표, 워터마크가 없다. 내리는 눈송이는 그리지 않는다(편집에서 얹는다). 사람, 다른 동물 없음.
+
+### 12장면 프롬프트 전부 보기
+
+앱 사세요~ (그림 1장)
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The two capybaras sit on the sled and call out to customers like cheerful street sellers, opening and closing their mouths. The orange capybara waves his raised paw left and right. The honey colored capybara calls with a paw beside her mouth and sways gently. They blink. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+손님이 그냥 지나감 (그림 1장)
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The orange capybara on the sled holds out a yellow app tile and calls out hopefully, moving his mouth, the tile stays flat and still in his paw. The fox in the top hat shakes his head, waves his hand no and keeps walking to the left until he leaves the picture. The raccoon in the yellow hat walks away to the right with natural steps and leaves the picture. The honey colored capybara lowers her head sadly. The two capybaras stay seated on the sled. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+목도리를 벗어 줌 (시작·끝 2장)
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. Dark cold night. The honey colored capybara shivers and speaks sadly with small mouth movements. The orange capybara looks at her, takes off his own red knitted scarf with his paws and gently wraps it around her neck over her green scarf. She looks touched. His own neck is now bare. There is only one red scarf and it moves from him to her. Both stay seated on the sled. Slow, tender movement. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+꼬마 양이 할머니를 끌고 옴 (2장)
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The little lamb in the blue coat turns around, grabs the grandmother sheep's hand and runs back toward the capybaras, happily pulling her along. The grandmother is surprised and follows with quick little steps. The two seated capybaras turn their heads and look at them in surprise, blinking. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+"받는 건 무료예요!" (1장)
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. Close-up of two seated capybaras. The orange capybara smiles and talks warmly to someone on the left, his mouth opening and closing, and nods. The honey colored capybara beside him looks hopeful, blinks and smiles. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+첫 손님, 첫 불 (2장)
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The little lamb happily reaches the basket and takes one yellow app tile, then hugs it against its chest and laughs with closed eyes. The grandmother sheep smiles. Then one warm light bulb turns on in the dark tree, and both capybaras look up at it in wonder with open mouths. The two capybaras stay seated on the sled. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+토끼와 펭귄 (2장)
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The white rabbit in the purple coat hops closer from the left and happily takes one yellow app tile from the paws of the orange capybara. The small tiles in the basket stay completely still and nothing pops out of the basket. Two little penguins in knitted hats waddle in from the right and raise their flippers. More and more warm lights turn on in the tree one after another. The honey colored capybara welcomes the penguins with open arms. The capybaras stay seated on the sled. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+여우와 너구리가 돌아옴 (2장)
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The fox in the top hat comes closer from the left and the raccoon in the yellow hat comes closer from the right, both shy and sorry, bowing their heads with paws together. The crowd of animals stays in place, brightly lit the whole time, smiling and swaying gently; nobody else enters. The honey colored capybara speaks excitedly. Constant lighting. The capybaras stay seated on the sled. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+다 팔았다! (2장)
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The last app tile leaves the basket, then the star on top of the tree and all the lights flash on brightly. The two capybaras cheer with open mouths and hug each other, sharing the red scarf around both necks. All the animals cheer, laugh and clap. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+메리 크리스마스 (1장)
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. The two capybaras ride the wooden sled gliding down the snowy hill toward the viewer, snow powder spraying from the runners, the red scarf fluttering behind them. The orange capybara waves his paw. They laugh with joy. The big tree behind them twinkles. Smooth steady camera, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+"0원!" 노트북 앞 (1장)
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. Two capybaras sit on the sled behind an open laptop. The honey colored capybara on the right asks a question with a moving mouth, a paw at her cheek, looking at her brother. The orange capybara on the left laughs proudly, puts his paw on his chest and answers. Then the honey colored capybara is astonished, eyes wide and mouth open. The laptop does not move. Constant lighting. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+마지막 인사 (1장)
+
+Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. Two capybaras sit on the sled behind an open laptop. The orange capybara on the left talks happily to the viewer with a moving mouth, points one paw down at the laptop and then waves at the viewer. The honey colored capybara on the right nods along, smiling and blinking. The laptop does not move. Constant lighting. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors.
+
+## 진짜 걸린 시간
+
+기록이 남은 것만 적었어요. 그래픽카드는 RTX 5090이에요.
+
+일 | 시간
+
+장면 그림 첫 세트 (애니 9장 + 실사 9장 + 캐릭터) | 33분
+
+그림 고치기, 시작·끝 그림 (두 묶음 동시에) | 16분
+
+움직임 12장면 | 약 28분 (다시 뽑은 1번 포함, 기록 안 된 1번 제외)
+
+처음 콘티부터 첫 완성본까지 | 약 1시간 35분 (Claude Code가 같이 작업)
+
+목소리 | 시간 기록 없음 · 저장된 녹음 전부 합쳐 약 3,000 크레딧
+
+### 장면마다 걸린 시간 보기
+
+장면 | 길이 | 우리 PC에서 걸린 시간
+
+앱 사세요~ (그림 1장) | 5초 영상 | 198초
+
+손님이 그냥 지나감 (그림 1장) | 5초 영상 | 134초
+
+목도리를 벗어 줌 (시작·끝 2장) | 6초 영상 | 150초
+
+꼬마 양이 할머니를 끌고 옴 (2장) | 4초 영상 | 88초
+
+"받는 건 무료예요!" (1장) | 4초 영상 | 72초
+
+첫 손님, 첫 불 (2장) | 5초 영상 | 126초
+
+토끼와 펭귄 (2장) | 5초 영상 | 124초 + 다시 188초
+
+여우와 너구리가 돌아옴 (2장) | 5초 영상 | 124초 + 다시(기록 없음)
+
+다 팔았다! (2장) | 4초 영상 | 88초
+
+메리 크리스마스 (1장) | 4초 영상 | 96초
+
+"0원!" 노트북 앞 (1장) | 5초 영상 | 173초
+
+마지막 인사 (1장) | 5초 영상 | 134초
+
+## 해상도는 이렇게 골랐어요
+
+480p는 37초로 빨랐지만 물건을 건네는 동작이 망가졌고, 720p는 약 2분이 걸렸지만 멀쩡했어요. 그래서 720x1280으로 뽑고 편집에서 1080x1920으로 키웠어요.
+
+RTX 5090에서 장면당 한 번씩만 비교한 결과예요.
+
+"쉿!"과 "툭!" 장면은 AI로 움직이지 않고, 그림 몇 장을 편집에서 번갈아 보여 주며 움직였어요.
+
+그래픽카드도 쉬어야 해요. 한 번에 한 작업만 돌리고, 온도가 85도를 계속 넘으면 60도 아래로 식힌 뒤 이어 가세요. 85도와 60도는 우리가 넉넉하게 정한 기준이에요.
+
+## 어떤 PC가 필요해요?
+
+모델 | 그래픽 메모리
+
+Wan 2.2 14B (우리가 쓴 것) | RTX 5090(32GB)에서 잘 됨. ComfyUI 안내에는 최소 사양이 없고, 다른 그래픽카드는 우리가 시험하지 않았어요. Wan 공식 실행 코드는 80GB 이상을 말해요(ComfyUI는 나눠 올려서 더 적게 써요).
+
+Wan 2.2 5B (가벼운 것) | ComfyUI 안내: 그래픽 메모리 8GB에서도 된다. Wan 공식 실행 코드 기준은 24GB 이상.
+
+## 잘 안 됐던 것과 해결
+
+문제 | 이렇게 고쳤어요
+
+하늘의 눈이 멈춘 줄무늬처럼 보임 | 그림에서 내리는 눈을 다 지우고, 눈은 편집에서 얹었어요.
+
+머리 위 딸기 자리가 움푹 파여 보임 | "털에 눌려 앉은"이라고 적은 게 문제였어요. "파인 홈과 눌린 자국 없이"로 바꾸고, 이미 만든 장면은 코드로 머리선을 고쳤어요.
+
+바구니의 앱이 톡톡 튀어나옴 | "작은 타일은 가만히 있고 아무것도 튀어나오지 않는다"를 넣고 seed를 바꿔 다시 뽑았어요.
+
+뒤에 있는 동물들이 갑자기 어두워짐 | "계속 밝게, 조명은 그대로"를 넣고 다시 뽑았어요.
+
+전구 줄이 켜졌다 꺼졌다 함 | 켜진 순간의 하늘을 편집에서 겹쳐 계속 켜 두었어요.
+
+앱 그림이 뭉개짐 | 크게 보이는 앱은 정면을 보게 그리고, 크게 그려 넣었어요.
+
+[그림: 딸기 자리를 고치기 전과 고친 뒤 https://copybaracoding.github.io/xmas/img/strawberry.jpg]
+
+## 목소리도 공짜로 하려면
+
+우리는 ElevenLabs를 썼어요. 아래 무료 도구는 아직 우리가 써 보지 않았어요. 다음에 해 볼 거예요. 2026-12-22에 공식 페이지만 확인했어요.
+
+도구 | 어디서 | 라이선스
+
+VoiceStudio (https://github.com/debpalash/VoiceStudio) | 윈도우 10/11, 애플 실리콘 맥(macOS 13.3 이상) | 앱은 무료 공개(AGPL-3.0). 기본 목소리 모델 OmniVoice는 비상업용(CC-BY-NC)
+
+Qwen3-TTS (https://github.com/QwenLM/Qwen3-TTS) | 공식 예시는 NVIDIA 기준 | Apache-2.0. 한국어 지원, 한국어 여자 목소리 Sohee
+
+MeloTTS Korean (https://huggingface.co/myshell-ai/MeloTTS-Korean) | 파이썬으로 실행 | MIT. 상업용도 무료라고 적혀 있음
+
+OpenVoice V2 (https://github.com/myshell-ai/OpenVoice) | 파이썬으로 실행. 한국어 지원 | MIT. 상업용도 무료라고 적혀 있음
+
+### 무료인데 광고에 써도 돼요?
+
+프로그램과 목소리 모델의 조건이 따로예요. VoiceStudio로 예를 들면 이래요.
+
+- 앱(프로그램)은 무료이고, AGPL-3.0 조건 안에서 상업적으로 써도 돼요.
+
+- 처음 설정된 목소리 모델 OmniVoice는 비상업용(CC-BY-NC)이에요. 광고나 수익을 내는 영상에는 쓰지 않는 게 맞아요.
+
+- 다른 모델은 모델마다 조건이 달라요. 앱의 Model Manager에서 하나씩 확인하세요. 2026-12-22에 본 공식 모델 목록에는 "상업 사용 가능"으로 표시된 모델이 아직 없었어요.
+
+비상업용이 정확히 어디까지인지는 애매할 수 있어요. 광고라면 상업 사용이 된다고 적힌 모델을 고르는 게 안전해요.
+
+출처: VoiceStudio 공식 설명 (https://github.com/debpalash/VoiceStudio) · 모델별 라이선스 목록 (https://github.com/debpalash/VoiceStudio/blob/main/docs/licensing/model-inventory.md). 법률 조언은 아니에요.
+
+ElevenLabs를 쓴다면: 상업용으로 쓸 수 있는 가장 싼 요금제는 Starter(월 $6)예요. 2026-12-22 공식 요금표 (https://elevenlabs.io/pricing) 확인.
+
+남의 목소리는 주인 허락을 받고만 복제하세요.
+
+## 공식 링크와 라이선스
+
+Wan 2.2 (https://github.com/Wan-Video/Wan2.2): Apache 2.0. 만든 영상에 권리를 주장하지 않는다고 적혀 있어요. 쓰는 책임은 만든 사람에게 있어요.
+
+ComfyUI의 Wan 2.2 안내 (https://docs.comfy.org/tutorials/video/wan/wan2_2) · ComfyUI 설치 조건 (https://docs.comfy.org/installation/system_requirements)
+
+4단계 LoRA (lightx2v) (https://huggingface.co/lightx2v/Wan2.2-Lightning): Apache 2.0
+
+2026-12-22 확인. 바뀔 수 있으니 받기 전에 다시 보세요.
+
+영상 속 그림과 목소리는 AI로 만들었어요. Apple, App Store는 Apple Inc.의 상표이고 Google Play는 Google LLC의 상표입니다. © Copybara Coding
+</script>
+<script>
+const guide=document.getElementById('guide'),all=document.getElementById('copyall'),msg=document.getElementById('allmsg'),tip=msg.innerHTML;guide.value=document.getElementById('guidetext').textContent;
+const copyText=async(text,pick)=>{try{await navigator.clipboard.writeText(text);return true}catch{pick();try{return document.execCommand('copy')}catch{return false}}};
+const pickGuide=()=>{guide.hidden=false;guide.focus();guide.select();guide.setSelectionRange(0,guide.value.length)};
+all.onclick=async()=>{const ok=await copyText(guide.value,pickGuide);if(ok){guide.hidden=true;all.textContent='복사했어요! 이제 AI에 붙여 넣으세요';msg.innerHTML=tip}else{pickGuide();all.textContent='다시 복사하기';msg.innerHTML='자동 복사가 막혀 있어요. 위 글상자를 <b>길게 눌러 전체 선택 → 복사</b>하세요. 안 되면 <a href="xmas_guide.txt" download>텍스트 파일로 받기</a>'}};
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const p=b.closest('.prompt').querySelector('pre');const ok=await copyText(p.textContent,()=>getSelection().selectAllChildren(p));b.textContent=ok?'복사됨!':'길게 눌러 복사';setTimeout(()=>b.textContent='복사',ok?1500:4000)});
+const os=v=>{document.body.dataset.os=v;document.querySelectorAll('.os button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===v))};document.querySelectorAll('.os button').forEach(b=>b.onclick=()=>os(b.dataset.os));if(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints<2)os('mac');
+</script></body></html>

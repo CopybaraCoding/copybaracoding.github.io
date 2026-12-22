@@ -1,0 +1,217 @@
+{
+ "m0": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "l0": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "m0",
+    0
+   ],
+   "lora_name": "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+   "strength_model": 1.0
+  }
+ },
+ "s0": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "l0",
+    0
+   ],
+   "shift": 5.0
+  }
+ },
+ "m1": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "l1": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "m1",
+    0
+   ],
+   "lora_name": "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+   "strength_model": 1.0
+  }
+ },
+ "s1": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "l1",
+    0
+   ],
+   "shift": 5.0
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "type": "wan"
+  }
+ },
+ "pos": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "Warm hand-painted storybook 2D animation, snowy night square. The air is perfectly clear, no falling snow. Two capybaras sit on the sled behind an open laptop. The honey colored capybara on the right asks a question with a moving mouth, a paw at her cheek, looking at her brother. The orange capybara on the left laughs proudly, puts his paw on his chest and answers. Then the honey colored capybara is astonished, eyes wide and mouth open. The laptop does not move. Constant lighting. Locked camera, no zoom, no cuts. Faces, fur, clothes, scarves, tangerine, strawberry, sled, basket, tree and app tiles keep exactly the same shape and colors."
+  }
+ },
+ "neg": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": ""
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "wan_2.1_vae.safetensors"
+  }
+ },
+ "a": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "my_picture.png"
+  }
+ },
+ "i2v": {
+  "class_type": "WanFirstLastFrameToVideo",
+  "inputs": {
+   "positive": [
+    "pos",
+    0
+   ],
+   "negative": [
+    "neg",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ],
+   "width": 720,
+   "height": 1280,
+   "length": 81,
+   "batch_size": 1,
+   "start_image": [
+    "a",
+    0
+   ]
+  }
+ },
+ "k0": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "noise_seed": 7,
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "i2v",
+    0
+   ],
+   "negative": [
+    "i2v",
+    1
+   ],
+   "model": [
+    "s0",
+    0
+   ],
+   "latent_image": [
+    "i2v",
+    2
+   ],
+   "start_at_step": 0,
+   "end_at_step": 2,
+   "add_noise": "enable",
+   "return_with_leftover_noise": "enable"
+  }
+ },
+ "k1": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "noise_seed": 7,
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "i2v",
+    0
+   ],
+   "negative": [
+    "i2v",
+    1
+   ],
+   "model": [
+    "s1",
+    0
+   ],
+   "latent_image": [
+    "k0",
+    0
+   ],
+   "start_at_step": 2,
+   "end_at_step": 4,
+   "add_noise": "disable",
+   "return_with_leftover_noise": "disable"
+  }
+ },
+ "dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "k1",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "vid": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "dec",
+    0
+   ],
+   "fps": 16.0
+  }
+ },
+ "save": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "vid",
+    0
+   ],
+   "filename_prefix": "xmas",
+   "format": "auto",
+   "format.codec": "auto"
+  }
+ }
+}
