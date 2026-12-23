@@ -10,7 +10,7 @@ const socials=[
 ];
 const W={ko:{intro:'게임을 만들고, 즐거움을 나눕니다.',title:'만든 앱과 웹',all:'전체',app:'앱',web:'웹',dev:'만드는 중',featured:'추천',open:'열기',more:'자세히',soon:'곧 나와요',privacy:'개인정보처리방침',loading:'불러오는 중…',error:'서비스 목록을 불러오지 못했어요.'},en:{intro:'Making games and sharing a little joy.',title:'Apps & web',all:'All',app:'Apps',web:'Web',dev:'In development',featured:'Featured',open:'Open',more:'Details',soon:'Coming soon',privacy:'Privacy policy',loading:'Loading…',error:'Could not load the service list.'},ja:{intro:'ゲームを作って、楽しさを届けます。',title:'アプリとウェブ',all:'すべて',app:'アプリ',web:'ウェブ',dev:'開発中',featured:'おすすめ',open:'開く',more:'詳細',soon:'近日公開',privacy:'プライバシーポリシー',loading:'読み込み中…',error:'サービス一覧を読み込めませんでした。'}};
 const icons={myanimalfarm:'myanimalfarm.webp',zooracle:'zooracle.png',reelyouin:'reelyouin.webp',gloryatlas:'gloryatlas.svg',snowbound:'snowbound.svg'};
-const option=document.body.dataset.option; let lang;try{lang=localStorage.getItem('copybara-language')}catch(e){};if(!W[lang])lang=/^ko/i.test(navigator.language)?'ko':/^ja/i.test(navigator.language)?'ja':'en';let data=null,failed=false,filter='all';
+const option=document.body.dataset.option; let lang=document.body.dataset.pageLang;/* /en/ always opens in English */if(!W[lang])try{lang=localStorage.getItem('copybara-language')}catch(e){};if(!W[lang])lang=/^ko/i.test(navigator.language)?'ko':/^ja/i.test(navigator.language)?'ja':'en';let data=null,failed=false,filter='all';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const STORE_CC=['kr','us','ca','au','nz','sg','my','ph'];
 // Apple links without a country open the US store on PC browsers; pick the visitor's launch country (browser region, else KR for Korean)
